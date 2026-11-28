@@ -1,0 +1,12 @@
+# LaTeX build artifacts (never archive temporary files)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+.DS_Store
