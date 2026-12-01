@@ -1,0 +1,600 @@
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.25}
+
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.markings}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+
+% 定理与注记环境配置
+\theoremstyle{plain}
+\newtheorem{proposition}{命题}[section]
+\newtheorem{corollary}[proposition]{推论}
+
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{定义}
+\newtheorem{example}[proposition]{算例}
+\newtheorem{exercise}{思考与演算}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{注记}
+
+% 常用简写
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}{\partial}
+
+\title{\textbf{BH-I-01｜Schwarzschild 几何、局域观者与引力红移}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-2em}
+
+\begin{center}
+\small
+\textbf{符号基准}：自然单位制 $\hbar = c = k_B = 1$，显式保留牛顿引力常数 $G_N$；度规符号差取 $(-,+,+,+)$。
+\end{center}
+
+\section{坐标网格与物理测量：Schwarzschild 度规的几何字典}
+
+在广义相对论中，写下一组度规分量并不等于直接读出了物理量。度规张量 $g_{\mu\nu}(x)$ 首先是一套把微元坐标差 $\dd x^\mu$ 翻译成固有几何量的转换规则；坐标 $(t, r, \theta, \phi)$ 本身只是铺在四维流形上的网格编号，真正能被局域实验仪器（如随身携带的原子钟、正交标尺与频率计）测量的，是世界线上的固有时积分与四速度内积。本节的目标，就是建立四维渐近平直真空球对称时空——Schwarzschild 几何——中“坐标记账”与“局域物理测量”之间的精确字典。
+
+根据 Birkhoff 定理，四维渐近平直时空中的任何球对称真空引力场（满足 $R_{\mu\nu} = 0$）必定是静态的，并在球对称坐标 $(t,r,\theta,\phi)$ 下唯一表示为 Schwarzschild 度规：
+\begin{equation}\label{eq:schwarzschild_metric}
+\dd s^2 = -f(r)\,\dd t^2 + \frac{\dd r^2}{f(r)} + r^2 \dd\Omega_2^2, \qquad f(r) = 1 - \frac{r_s}{r},
+\end{equation}
+其中 $\dd\Omega_2^2 = \dd\theta^2 + \sin^2\theta\,\dd\phi^2$ 为单位二维球面线元，Schwarzschild 半径定义为
+\begin{equation}
+r_s \equiv 2G_N M,
+\end{equation}
+这里的参数 $M > 0$ 由无穷远弱场极限下的牛顿引力势 $\Phi_N(r) \simeq -\frac{1}{2}(g_{tt} + 1) = -\frac{G_N M}{r}$ 唯一确定，代表渐近平直时空的总引力质量。
+
+要看清 $(t,r,\theta,\phi)$ 各自对应的几何含义，我们逐项拆解线元~\eqref{eq:schwarzschild_metric}：
+\begin{enumerate}
+    \item \textbf{面积半径 $r$}：固定 $t = \text{const}$ 与 $r = \text{const}$，诱导的二维度规为 $\dd\ell_\Omega^2 = r^2(\dd\theta^2 + \sin^2\theta\,\dd\phi^2)$。对其积分得到的二维球面固有面积严格等于
+    \begin{equation}
+    A(r) = \int_0^\pi \dd\theta \int_0^{2\pi} \dd\phi \sqrt{r^4 \sin^2\theta} = 4\pi r^2.
+    \end{equation}
+    因此，坐标 $r$ 的内禀几何定义是\emph{等时球面的面积半径} $\sqrt{A/(4\pi)}$，而不是到中心 $r=0$ 的径向固有距离。事实上，在 $r > r_s$ 区域沿等时超曲面（$\dd t = \dd\theta = \dd\phi = 0$）连接半径 $r_1$ 与 $r_2$（$r_2 > r_1 > r_s$）的径向固有长度为
+    \begin{equation}
+    \Delta \ell_r = \int_{r_1}^{r_2} \frac{\dd r}{\sqrt{1 - r_s/r}} > r_2 - r_1,
+    \end{equation}
+    表明空间截面在径向发生了拉伸。
+    \item \textbf{静态性与类时 Killing 向量}：度规分量 $g_{\mu\nu}$ 完全不显含坐标 $t$，且没有 $\dd t\,\dd x^i$ 交叉项。这意味着向量场
+    \begin{equation}
+    \xi \equiv \pd_t, \qquad \xi^\mu = (1, 0, 0, 0)
+    \end{equation}
+    是正交于等时超曲面的 Killing 向量场，满足 Killing 方程 $\nabla_\mu \xi_\nu + \nabla_\nu \xi_\mu = 0$。其模方为
+    \begin{equation}
+    \xi^2 \equiv g_{\mu\nu}\xi^\mu \xi^\nu = g_{tt} = -f(r) = -\left(1 - \frac{r_s}{r}\right).
+    \end{equation}
+    在无穷远处 $r \to \infty$，$\xi^2 \to -1$，说明坐标时间 $t$ 直接等同于无穷远渐近平直区域静止观者的固有时间；在外部区域 $r > r_s$，$\xi^2 < 0$，$\xi^\mu$ 为类时向量；在 $r = r_s$ 处，$\xi^2 = 0$，$\xi^\mu$ 变为类光向量；而在内部区域 $0 < r < r_s$，$f(r) < 0$ 导致 $g_{tt} > 0$ 且 $g_{rr} < 0$。这意味着跨过 $r = r_s$ 后，$t$ 变成了类空坐标，而 $r$ 变成了类时坐标——在 $r < r_s$ 内部不存在任何能保持 $r = \text{const}$ 的类时世界线，任何未来指向的类时或类光粒子都只能不可逆地向 $r$ 减小的方向演化。
+\end{enumerate}
+
+从度规表达式~\eqref{eq:schwarzschild_metric} 可以看到两处显式发散：当 $r \to r_s$ 时，$g_{rr} = f(r)^{-1} \to \infty$；当 $r \to 0$ 时，$g_{tt} = -f(r) \to \infty$。这两处究竟是时空流形本身的破裂，还是仅仅像球面极点处经度失效一样的坐标网格毛病？要回答这个问题，最直接的物理判据就是引入两类具体的局域观者——靠火箭悬停的\emph{静止观者}与关闭引擎的\emph{径向自由下落观者}，直接计算他们的随身钟读数、所需推进加速度以及信号传递规律。
+
+---
+
+\section{静止观者与引力红移}
+
+我们先考察外部区域 $r > r_s$ 中保持空间坐标 $(r, \theta, \phi)$ 恒定不变的\emph{静止观者}（static observer）。本节要解决两个具体问题：第一，静止观者的随身钟与无穷远坐标钟 $t$ 相差多少，悬停在固定半径 $r$ 需要多大的局域固有加速度？第二，从深引力势阱发出的光信号传到无穷远时，其局域测量频率如何变化？
+
+\subsection{固有时间、正交标架与悬停固有加速度}
+
+对于固定 $(r, \theta, \phi)$ 的静止观者，其世界线上 $\dd r = \dd\theta = \dd\phi = 0$。将此条件代入度规~\eqref{eq:schwarzschild_metric}，沿世界线的线元满足 $-\dd\tau_{\text{stat}}^2 = \dd s^2 = -f(r)\,\dd t^2$，于是静止观者的固有时间微元与坐标时间微元之比为：
+\begin{equation}\label{eq:static_proper_time}
+\dd\tau_{\text{stat}} = \sqrt{f(r)}\,\dd t = \sqrt{1 - \frac{r_s}{r}}\,\dd t \qquad (r > r_s).
+\end{equation}
+越靠近 $r_s$，$\sqrt{f(r)}$ 越小：当无穷远观者的钟走过固定间隔 $\Delta t$ 时，悬停在 $r_s$ 附近的静止观者随身钟只走过了极短的 $\Delta\tau_{\text{stat}}$。
+
+由四速度归一化条件 $g_{\mu\nu} u_{\text{stat}}^\mu u_{\text{stat}}^\nu = -1$，静止观者的四速度为：
+\begin{equation}\label{eq:u_stat}
+u_{\text{stat}}^\mu = \frac{\dd x^\mu}{\dd\tau_{\text{stat}}} = \big(f(r)^{-1/2},\, 0,\, 0,\, 0\big) = \frac{\xi^\mu}{\sqrt{-\xi^2}}.
+\end{equation}
+为了描述该观者在局域实验室中用刚性正交标尺与随身钟进行的测量，我们在其世界线上建立一组标准正交四标架（orthonormal tetrad）$\{e_{\hat{a}}{}^\mu\}$（帽指标 $\hat{a} \in \{\hat{t}, \hat{r}, \hat{\theta}, \hat{\phi}\}$ 由 Minkowski 度规 $\eta_{\hat{a}\hat{b}} = \mathrm{diag}(-1,1,1,1)$ 升降），满足 $g_{\mu\nu} e_{\hat{a}}{}^\mu e_{\hat{b}}{}^\nu = \eta_{\hat{a}\hat{b}}$：
+\begin{equation}\label{eq:static_tetrad}
+e_{\hat{t}} = f(r)^{-1/2}\,\pd_t = u_{\text{stat}}, \qquad
+e_{\hat{r}} = f(r)^{1/2}\,\pd_r, \qquad
+e_{\hat{\theta}} = \frac{1}{r}\,\pd_\theta, \qquad
+e_{\hat{\phi}} = \frac{1}{r\sin\theta}\,\pd_\phi.
+\end{equation}
+任何四维张量投影到这组标架上得到的分量，就是该静止观者在局域惯性参考系中直接读出的物理数值。
+
+静止观者并非沿测地线运动——为了抵抗引力下坠并维持 $r = \text{const}$，他必须持续开动径向推进器。其四加速度定义为 $a^\mu \equiv u_{\text{stat}}^\nu \nabla_\nu u_{\text{stat}}^\mu$。为避免逐个计算全部 Christoffel 符号而跳步，我们利用 Killing 方程 $\nabla_\mu \xi_\nu + \nabla_\nu \xi_\mu = 0$ 直接做协变代数恒等变形。记 $\chi \equiv \sqrt{-\xi^2} = \sqrt{f(r)}$，则 $u_{\text{stat}}^\mu = \xi^\mu / \chi$。计算协变导数：
+\begin{align}
+a_\mu &= u_{\text{stat}}^\nu \nabla_\nu u_{\text{stat}\,\mu}
+= \frac{\xi^\nu}{\chi} \nabla_\nu \left(\frac{\xi_\mu}{\chi}\right)
+= \frac{1}{\chi^2} \xi^\nu \nabla_\nu \xi_\mu - \frac{\xi_\mu}{\chi^3} \xi^\nu \nabla_\nu \chi.
+\end{align}
+首先，由于 $\chi = \sqrt{f(r)}$ 仅依赖于 $r$，而 $\xi^\nu = \delta^\nu_t$ 仅沿 $t$ 方向有分量，因此方向导数 $\xi^\nu \nabla_\nu \chi = \pd_t \sqrt{f(r)} = 0$，上式第二项严格为零。其次，对第一项利用反对称性 $\nabla_\nu \xi_\mu = -\nabla_\mu \xi_\nu$，有：
+\begin{equation}
+\xi^\nu \nabla_\nu \xi_\mu = -\xi^\nu \nabla_\mu \xi_\nu = -\frac{1}{2}\nabla_\mu (\xi^\nu \xi_\nu) = -\frac{1}{2}\pd_\mu (-\chi^2) = \chi\,\pd_\mu \chi.
+\end{equation}
+代回 $a_\mu$ 表达式，立刻得到适用于任意静态时空的简洁公式：
+\begin{equation}\label{eq:a_mu_general}
+a_\mu = \frac{1}{\chi}\pd_\mu \chi = \pd_\mu \ln\sqrt{f(r)} = \frac{f'(r)}{2f(r)}\,\delta_\mu^r.
+\end{equation}
+对于四维 Schwarzschild 度规，$f'(r) = r_s / r^2$，于是协变四加速度唯一非零分量为 $a_r = \frac{r_s}{2r^2 f(r)}$，逆变分量为 $a^r = g^{rr} a_r = \frac{r_s}{2r^2}$。静止观者自身加速度计实际测得的固有加速度大小 $a_{\text{prop}} = \sqrt{g_{\mu\nu}a^\mu a^\nu}$（等价于投影到局域径向基矢 $e_{\hat{r}}{}^\mu a_\mu$）为：
+\begin{equation}\label{eq:proper_accel}
+a_{\text{prop}}(r) = \sqrt{g^{rr} a_r^2} = \frac{f'(r)}{2\sqrt{f(r)}} = \frac{r_s}{2r^2\sqrt{1 - r_s/r}} = \frac{G_N M}{r^2\sqrt{1 - 2G_N M/r}}.
+\end{equation}
+在弱场大半径极限 $r \gg r_s$ 下，$a_{\text{prop}}(r) \simeq \frac{G_N M}{r^2}$，还原为抵抗牛顿引力所需的向上加速度；而当悬停位置逼近视界 $r \to r_s^+$ 时，$\sqrt{1 - r_s/r} \to 0$ 导致 $a_{\text{prop}}(r) \to +\infty$。这从局域力学角度直接说明：在 $r = r_s$ 处，没有任何有限推力的物理火箭能够维持静止，静止观者这一参考系本身在 $r \to r_s^+$ 处崩溃了。
+
+\subsection{几何光学与引力红移公式}
+
+现在设位于半径 $r_{\text{em}} > r_s$ 处的静止发射者向位于半径 $r_{\text{obs}} > r_{\text{em}}$ 处的静止接收者发出一束单色光信号。如何严格求出两地观者各自测得的局域光频之比？
+
+我们提供两种完全等价且互为印证的推导：
+
+\paragraph{方法一（波矢与 Killing 守恒量法）。}
+在几何光学极限下，光脉冲沿类光测地线传播，其四维波矢 $k^\mu = \frac{\dd x^\mu}{\dd\lambda}$（$\lambda$ 为仿射参数）满足 $k_\mu k^\mu = 0$ 与测地线方程 $k^\nu \nabla_\nu k^\mu = 0$。任意局域四速度为 $u^\mu$ 的观者测得的角频率，正是波矢在其局域时间轴 $e_{\hat{t}} = u$ 上的投影：
+\begin{equation}\label{eq:omega_local_def}
+\omega_{\text{loc}} = -g_{\mu\nu} u^\mu k^\nu = -u_\mu k^\mu.
+\end{equation}
+另一方面，由于 $\xi^\mu = (\pd_t)^\mu$ 是 Killing 向量，内积 $\omega_\infty \equiv -\xi_\mu k^\mu = -k_t$ 沿整条类光测地线严格守恒。验证如下：
+\begin{equation}
+k^\nu \nabla_\nu (\xi_\mu k^\mu) = (\nabla_\nu \xi_\mu) k^\nu k^\mu + \xi_\mu (k^\nu \nabla_\nu k^\mu) = \frac{1}{2}(\nabla_\nu \xi_\mu + \nabla_\mu \xi_\nu) k^\nu k^\mu + 0 = 0.
+\end{equation}
+将静止观者四速度 $u_{\text{stat}}^\mu = f(r)^{-1/2} \xi^\mu$ 代入局域频率定义~\eqref{eq:omega_local_def}，立刻得到沿任意方向传播的光子在半径 $r$ 处的局域测量频率：
+\begin{equation}\label{eq:tolman_freq}
+\omega_{\text{stat}}(r) = -f(r)^{-1/2} \xi_\mu k^\mu = \frac{\omega_\infty}{\sqrt{f(r)}}.
+\end{equation}
+由于守恒量 $\omega_\infty$ 在发射点 $r_{\text{em}}$ 与接收点 $r_{\text{obs}}$ 处取值相同，消去 $\omega_\infty$ 即得普遍的静态引力红移关系：
+\begin{equation}\label{eq:grav_redshift}
+\frac{\omega_{\text{obs}}}{\omega_{\text{em}}} = \sqrt{\frac{f(r_{\text{em}})}{f(r_{\text{obs}})}} = \sqrt{\frac{1 - r_s/r_{\text{em}}}{1 - r_s/r_{\text{obs}}}}.
+\end{equation}
+特别地，当接收者位于渐近平直无穷远处（$r_{\text{obs}} \to \infty$，$f(r_{\text{obs}}) \to 1$）时，$\omega_{\text{obs}} = \omega_\infty$（这也是把守恒量 $-\xi_\mu k^\mu$ 记作 $\omega_\infty$ 的物理原因），无穷远观者测得的频率为：
+\begin{equation}\label{eq:redshift_inf}
+\omega_\infty = \sqrt{f(r_{\text{em}})}\,\omega_{\text{em}} = \sqrt{1 - \frac{r_s}{r_{\text{em}}}}\,\omega_{\text{em}}.
+\end{equation}
+
+\paragraph{方法二（相邻波峰世界线坐标时间平移不变性）。}
+考虑径向向外传播（$\dd\theta = \dd\phi = 0$）的两个相邻电磁波波峰，发射点坐标时间分别为 $t_{\text{em}}$ 与 $t_{\text{em}} + \Delta t_{\text{em}}$。类光条件 $\dd s^2 = 0$ 给出向外传播的光线轨迹微分方程：
+\begin{equation}\label{eq:radial_null_ode}
+\frac{\dd t}{\dd r} = +\frac{1}{f(r)} \qquad (r > r_s).
+\end{equation}
+将该式从 $r_{\text{em}}$ 积分到 $r_{\text{obs}}$，两个波峰到达接收点的坐标时间分别为：
+\begin{equation}
+t_{\text{obs}} = t_{\text{em}} + \int_{r_{\text{em}}}^{r_{\text{obs}}} \frac{\dd r}{f(r)}, \qquad
+t_{\text{obs}} + \Delta t_{\text{obs}} = t_{\text{em}} + \Delta t_{\text{em}} + \int_{r_{\text{em}}}^{r_{\text{obs}}} \frac{\dd r}{f(r)}.
+\end{equation}
+由于度规静态，右侧积分项与发射时刻无关，两式相减给出坐标时间间隔严格相等：$\Delta t_{\text{obs}} = \Delta t_{\text{em}}$。再由静止观者固有时公式~\eqref{eq:static_proper_time}，两地观者随身钟测得的波周期分别为 $\Delta\tau_{\text{em}} = \sqrt{f(r_{\text{em}})}\,\Delta t_{\text{em}}$ 与 $\Delta\tau_{\text{obs}} = \sqrt{f(r_{\text{obs}})}\,\Delta t_{\text{obs}}$。由 $\omega = 2\pi / \Delta\tau$，直接复现式~\eqref{eq:grav_redshift}。
+
+式~\eqref{eq:redshift_inf} 清晰揭示了因子 $\sqrt{f(r)}$ 作为\emph{红移因子}的物理意义：当静止光源无限逼近 $r_s$ 时，$\omega_\infty / \omega_{\text{em}} \to 0$，波长被无限拉长。但这还只是悬停光源的情形；若光源本身正自由下坠冲向 $r = r_s$，多普勒效应叠加引力红移又会产生怎样的图像？这把我们直接引向自由下落观者的运动学。
+
+---
+
+\section{径向自由下落观者：有限固有时与“视界冻结”假象}
+
+如第 1 节末尾所问：在向内径向运动中，坐标时间 $t$ 在 $r \to r_s^+$ 时发散到 $+\infty$，这是否意味着下落物体永远到不了 $r = r_s$？度规分量本身只是坐标网格的记账方式，真正能被随身携带的原子钟读出的是沿观者世界线积分的固有时 $\dd\tau = \sqrt{-g_{\mu\nu}\dd x^\mu \dd x^\nu}$。因此，要判断 $r = r_s$ 究竟是时空本身的边界还是坐标网格的折痕，不能只盯住 $\dd t/\dd r \to -\infty$，而必须跟上一位自由下落观者的随身钟，直接算出他跨过 $r_s$ 乃至撞上 $r = 0$ 所经历的 $\Delta\tau$ 是否有限，并同时算出无穷远观者接收他发出的光信号时看到了什么。
+
+\subsection{测地线守恒量与径向有效势}
+
+考虑在赤道面 $\theta = \pi/2$、固定方位角 $\phi = \text{const}$ 上做纯径向测地线运动的自由下落大质量观者，其四速度为 $u^\mu = \left(\frac{\dd t}{\dd\tau}, \frac{\dd r}{\dd\tau}, 0, 0\right)$，其中 $\tau$ 为下落观者的随身固有时。
+
+不必硬解二阶测地线微分方程，我们直接利用 Killing 守恒量与四速度归一化就能把一阶运动方程完整定出。沿类时测地线 $u^\nu \nabla_\nu u^\mu = 0$，类时 Killing 向量 $\xi^\mu = (\pd_t)^\mu$ 给出单位静止质量守恒能量 $e$：
+\begin{equation}\label{eq:conserved_e}
+e \equiv -\xi_\mu u^\mu = -g_{tt} \frac{\dd t}{\dd\tau} = f(r) \frac{\dd t}{\dd\tau}.
+\end{equation}
+将 $\frac{\dd t}{\dd\tau} = \frac{e}{f(r)}$ 代入四速度归一化条件 $g_{\mu\nu} u^\mu u^\nu = -1$（注意此代数消元在 $r > r_s$ 与 $0 < r < r_s$ 两侧只要 $f(r) \neq 0$ 均逐点成立）：
+\begin{equation}
+-f(r) \left(\frac{e}{f(r)}\right)^2 + \frac{1}{f(r)} \left(\frac{\dd r}{\dd\tau}\right)^2 = -1.
+\end{equation}
+两边同乘 $f(r)$ 并移项，分母中的 $f(r)$ 精确相消，得到光滑跨越 $r = r_s$ 的径向一阶运动方程：
+\begin{equation}\label{eq:radial_energy_eq}
+\left(\frac{\dd r}{\dd\tau}\right)^2 = e^2 - f(r) = e^2 - 1 + \frac{r_s}{r}.
+\end{equation}
+式~\eqref{eq:radial_energy_eq} 中没有任何在 $r = r_s$ 处发散的项！对向内下落的观者，开方取负号：
+\begin{equation}\label{eq:dr_dtau_general}
+\frac{\dd r}{\dd\tau} = -\sqrt{e^2 - 1 + \frac{r_s}{r}}.
+\end{equation}
+为使物理图像最简明，我们先考察两类代表性初值：
+
+\subsubsection*{情形 A：从无穷远处由静止释放（$e = 1$）}
+若观者在 $r \to \infty$ 处初速度为零（$\dd r/\dd\tau \to 0$），由式~\eqref{eq:radial_energy_eq} 知 $e = 1$。此时径向固有时变化率简化为极其整洁的幂函数：
+\begin{equation}\label{eq:dr_dtau_e1}
+\frac{\dd r}{\dd\tau} = -\sqrt{\frac{r_s}{r}} \quad \Longrightarrow \quad \dd\tau = -\sqrt{\frac{r}{r_s}}\,\dd r.
+\end{equation}
+设观者在时刻 $\tau = \tau_0$ 经过某有限初始半径 $r = r_0 > r_s$，随后向内下落至任意半径 $r \in [0, r_0)$。对式~\eqref{eq:dr_dtau_e1} 直接积分：
+\begin{equation}\label{eq:proper_time_e1}
+\Delta\tau(r_0 \to r) = -\frac{1}{\sqrt{r_s}}\int_{r_0}^{r} r^{1/2}\,\dd r = \frac{2}{3\sqrt{r_s}}\left(r_0^{3/2} - r^{3/2}\right).
+\end{equation}
+由此立即读出两个关键结论：
+\begin{enumerate}
+    \item 观者从 $r_0$ 到达并跨过 $r = r_s$ 所经历的固有时为
+    \begin{equation}
+    \Delta\tau(r_0 \to r_s) = \frac{2}{3\sqrt{r_s}}\left(r_0^{3/2} - r_s^{3/2}\right) < \infty,
+    \end{equation}
+    不仅完全有限，而且函数 $\tau(r)$ 及其各阶导数在 $r = r_s$ 处光滑无奇异。
+    \item 跨过 $r_s$ 后（在 $0 < r < r_s$ 内部，$r$ 为类时坐标，式~\eqref{eq:radial_energy_eq} 依然保持 $\dd s^2 = -\dd\tau^2 < 0$），观者从视界 $r = r_s$ 一路坠入中心 $r = 0$ 所剩的固有时仅为
+    \begin{equation}\label{eq:tau_horizon_to_zero_e1}
+    \Delta\tau(r_s \to 0) = \frac{2}{3} r_s = \frac{4}{3} G_N M.
+    \end{equation}
+\end{enumerate}
+
+\subsubsection*{情形 B：从有限半径 $r_0 > r_s$ 处由静止释放（$e = \sqrt{1 - r_s/r_0} < 1$）}
+若观者在有限半径 $r = r_0 > r_s$ 处刚松开悬停火箭、初始径向速度为零（$\left.\frac{\dd r}{\dd\tau}\right|_{r_0} = 0$），代入式~\eqref{eq:radial_energy_eq} 得守恒能量平方为 $e^2 = f(r_0) = 1 - \frac{r_s}{r_0}$。此时运动方程为：
+\begin{equation}\label{eq:dr_dtau_finite_r0}
+\frac{\dd r}{\dd\tau} = -\sqrt{\frac{r_s}{r} - \frac{r_s}{r_0}} = -\sqrt{\frac{r_s}{r_0}}\sqrt{\frac{r_0 - r}{r}} \qquad (0 < r \le r_0).
+\end{equation}
+分离变量求从 $r_0$ 下落到任意 $r \in [0, r_0]$ 的固有时间积分：
+\begin{equation}
+\Delta\tau(r_0 \to r) = \sqrt{\frac{r_0}{r_s}} \int_{r}^{r_0} \sqrt{\frac{\tilde{r}}{r_0 - \tilde{r}}}\,\dd\tilde{r}.
+\end{equation}
+为显式算出该定积分，引入摆线三角换元：令
+\begin{equation}
+\tilde{r} = r_0 \cos^2\eta = \frac{r_0}{2}(1 + \cos 2\eta), \qquad \eta \in \left[0, \frac{\pi}{2}\right].
+\end{equation}
+当 $\tilde{r} = r_0$ 时 $\eta = 0$；当 $\tilde{r} = r$ 时记 $\eta(r) = \arccos\sqrt{r/r_0}$。微元与根式化简为：
+\begin{equation}
+\dd\tilde{r} = -2r_0 \cos\eta \sin\eta\,\dd\eta, \qquad \sqrt{\frac{\tilde{r}}{r_0 - \tilde{r}}} = \sqrt{\frac{\cos^2\eta}{\sin^2\eta}} = \frac{\cos\eta}{\sin\eta} \quad (\eta \in (0, \pi/2]).
+\end{equation}
+代入积分（上下限翻转消去微元负号，$\sin\eta$ 精确约去）：
+\begin{align}\label{eq:cycloid_tau_explicit}
+\Delta\tau(r_0 \to r)
+&= \sqrt{\frac{r_0}{r_s}} \int_{0}^{\eta(r)} \frac{\cos\eta}{\sin\eta} \cdot 2r_0 \cos\eta \sin\eta\,\dd\eta
+= 2r_0\sqrt{\frac{r_0}{r_s}} \int_{0}^{\eta(r)} \cos^2\eta\,\dd\eta \nonumber\\
+&= r_0\sqrt{\frac{r_0}{r_s}} \int_{0}^{\eta(r)} (1 + \cos 2\eta)\,\dd\eta
+= r_0\sqrt{\frac{r_0}{r_s}} \left.\left(\eta + \frac{1}{2}\sin 2\eta\right)\right|_{0}^{\eta(r)} \nonumber\\
+&= \sqrt{\frac{r_0^3}{r_s}} \left[ \arccos\sqrt{\frac{r}{r_0}} + \sqrt{\frac{r}{r_0}\left(1 - \frac{r}{r_0}\right)} \right].
+\end{align}
+分别代入 $r = r_s$ 与 $r = 0$（注意 $r=0$ 时 $\arccos 0 = \pi/2$）：
+\begin{align}
+\Delta\tau(r_0 \to r_s) &= \sqrt{\frac{r_0^3}{r_s}} \left[ \arccos\sqrt{\frac{r_s}{r_0}} + \sqrt{\frac{r_s}{r_0}\left(1 - \frac{r_s}{r_0}\right)} \right] < \infty, \\
+\Delta\tau(r_0 \to 0) &= \frac{\pi}{2}\sqrt{\frac{r_0^3}{r_s}} = \pi \sqrt{\frac{r_0^3}{8G_N M}} < \infty. \label{eq:cycloid_total_tau}
+\end{align}
+顺便指出，式~\eqref{eq:cycloid_total_tau} 在数值形式上与牛顿引力下质点从 $r_0$ 自由落向点质量 $M$ 中心的开普勒退化椭圆半周期完全一致！无论从无穷远还是有限半径出发，下落观者都是在完全有限的随身钟读数内毫无阻碍地穿过 $r = r_s$，并在随后的有限固有时内抵达 $r = 0$。
+
+\subsection{坐标时间 $t(r)$ 的对数发散与局域穿过速度}
+
+既然固有时完全有限，为何用坐标时间 $t$ 来参数化同一条世界线会出现发散？以 $e=1$ 的自由下落观者为例，联立式~\eqref{eq:conserved_e}（$\frac{\dd t}{\dd\tau} = \frac{1}{1 - r_s/r}$）与式~\eqref{eq:dr_dtau_e1}（$\frac{\dd r}{\dd\tau} = -\sqrt{\frac{r_s}{r}}$），消去 $\dd\tau$ 得到 $r > r_s$ 区域的世界线轨迹微分方程：
+\begin{equation}\label{eq:dt_dr_infall}
+\frac{\dd t}{\dd r} = \frac{\dd t / \dd\tau}{\dd r / \dd\tau} = -\frac{\sqrt{r/r_s}}{1 - r_s/r}.
+\end{equation}
+为了精确积分式~\eqref{eq:dt_dr_infall}，令无量纲变量 $y \equiv \sqrt{r/r_s}$（在 $r > r_s$ 时 $y > 1$），则 $r = r_s y^2$，$\dd r = 2r_s y\,\dd y$。代入积分微元，把有理分式做多项式带余除法与部分分式展开：
+\begin{align}
+\dd t &= -\frac{y}{1 - 1/y^2} \cdot 2r_s y\,\dd y
+= -2r_s \frac{y^4}{y^2 - 1}\,\dd y \nonumber\\
+&= -2r_s \left( y^2 + 1 + \frac{1}{y^2 - 1} \right) \dd y
+= -2r_s \left[ y^2 + 1 + \frac{1}{2}\left(\frac{1}{y - 1} - \frac{1}{y + 1}\right) \right] \dd y.
+\end{align}
+从初始点 $(t_0, r_0)$（对应 $y_0 = \sqrt{r_0/r_s} > 1$）积分到任意 $r \in (r_s, r_0)$，逐项写出原函数：
+\begin{align}\label{eq:t_of_r_exact}
+t(r) - t_0 &= -2r_s \left[ \frac{y^3 - y_0^3}{3} + (y - y_0) + \frac{1}{2}\ln\frac{y - 1}{y + 1} - \frac{1}{2}\ln\frac{y_0 - 1}{y_0 + 1} \right] \nonumber\\
+&= \frac{2}{3}r_s\left[\left(\frac{r_0}{r_s}\right)^{3/2} - \left(\frac{r}{r_s}\right)^{3/2}\right] + 2r_s\left(\sqrt{\frac{r_0}{r_s}} - \sqrt{\frac{r}{r_s}}\right)
++ r_s \ln\left(\frac{\sqrt{r/r_s} + 1}{\sqrt{r/r_s} - 1} \cdot \frac{\sqrt{r_0/r_s} - 1}{\sqrt{r_0/r_s} + 1}\right).
+\end{align}
+观察近视界渐近行为：当 $r \to r_s^+$ 时，$\sqrt{r/r_s} - 1 = \frac{r/r_s - 1}{\sqrt{r/r_s} + 1} \simeq \frac{r - r_s}{2r_s}$。代入式~\eqref{eq:t_of_r_exact} 最后的对数项（其余有限常数合并记为 $C_0$），得到：
+\begin{equation}\label{eq:t_log_div}
+t(r) \simeq -r_s \ln\left(\frac{r - r_s}{r_s}\right) + C_0 \longrightarrow +\infty \qquad (r \to r_s^+),
+\end{equation}
+反解出近视界处半径与坐标时间的指数逼近律：
+\begin{equation}\label{eq:r_exp_t}
+r(t) - r_s \propto r_s \exp\!\left(-\frac{t}{r_s}\right) \qquad (t \to +\infty).
+\end{equation}
+
+在进入红移信号分析之前，我们还可以在任意半径 $r > r_s$ 处询问：当这位自由下落观者擦身飞过一位悬停在该处的静止观者时，静止观者在自己的局域惯性实验室里测得下落观者的物理速率 $v_{\text{loc}}$ 是多少？由狭义相对论洛伦兹因子关系，两观者在同一点的四速度内积给出 $-g_{\mu\nu} u_{\text{stat}}^\mu u^\nu = \gamma_{\text{loc}} = (1 - v_{\text{loc}}^2)^{-1/2}$。代入 $u_{\text{stat}}^\mu = (f(r)^{-1/2}, 0, 0, 0)$ 与式~\eqref{eq:conserved_e}：
+\begin{equation}
+\gamma_{\text{loc}} = -g_{tt} f(r)^{-1/2} \frac{\dd t}{\dd\tau} = \frac{e}{\sqrt{f(r)}} \quad \Longrightarrow \quad v_{\text{loc}}(r) = \sqrt{1 - \frac{f(r)}{e^2}}.
+\end{equation}
+特别地，对 $e = 1$ 有 $v_{\text{loc}}(r) = \sqrt{r_s/r}$；对任意允许到达视界的能量 $e > 0$，当 $r \to r_s^+$ 时 $f(r) \to 0$，均有 $v_{\text{loc}}(r) \to 1$（光速）。这再次与第 2 节结论吻合：在 $r \to r_s^+$ 处，所谓“静止观者”本身正以趋于光速的局域相对速度逃离一切自由下落的惯性参考系。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+    % 坐标轴
+    \draw[->, thick] (0,0) -- (6.2,0) node[right] {$r$};
+    \draw[->, thick] (0,0) -- (0,5.6) node[above] {$t$};
+
+    % 视界虚线 r = r_s
+    \draw[dashed, thick, red!75!black] (1.6,0) -- (1.6,5.5);
+    \node[below, red!75!black] at (1.6,0) {$r = r_s$};
+
+    % 无穷远静止接收者世界线 r = r_obs
+    \draw[thick, gray!70!black] (5.3,0) -- (5.3,5.5);
+    \node[below, gray!70!black] at (5.3,0) {$r_{\text{obs}}$};
+    \node[right, font=\small, gray!70!black] at (5.3,4.8) {远方静止接收者};
+
+    % 自由下落观者世界线 (解析拟合 r(t) 逼近 r_s=1.6)
+    \draw[very thick, blue!75!black, postaction={decorate},
+          decoration={markings, mark=at position 0.35 with {\arrow{>}}, mark=at position 0.72 with {\arrow{>}}}]
+        plot[domain=0.2:5.3, samples=80] ({1.6 + 2.6*exp(-0.65*\x)}, {\x});
+    \node[above right, font=\small, blue!75!black] at (3.6,0.4) {自由下落世界线 $(\Delta\tau < \infty)$};
+
+    % 向外发射的三条径向光线 dt/dr = 1/(1 - 1.6/r)
+    % 光线 1: 从 t1 = 0.8, r1 = 1.6 + 2.6*exp(-0.52) = 3.146 发出
+    \draw[thin, orange!85!black, ->]
+        plot[domain=3.146:5.3, samples=50] ({\x}, {0.8 + (\x - 3.146) + 1.6*ln((\x-1.6)/(3.146-1.6))});
+    \fill[blue!75!black] (3.146,0.8) circle (1.6pt);
+
+    % 光线 2: 从 t2 = 1.6, r2 = 1.6 + 2.6*exp(-1.04) = 2.519 发出
+    \draw[thin, orange!85!black, ->]
+        plot[domain=2.519:5.3, samples=50] ({\x}, {1.6 + (\x - 2.519) + 1.6*ln((\x-1.6)/(2.519-1.6))});
+    \fill[blue!75!black] (2.519,1.6) circle (1.6pt);
+
+    % 光线 3: 从 t3 = 2.4, r3 = 1.6 + 2.6*exp(-1.56) = 2.146 发出
+    \draw[thin, orange!85!black, ->]
+        plot[domain=2.146:5.3, samples=60] ({\x}, {2.4 + (\x - 2.146) + 1.6*ln((\x-1.6)/(2.146-1.6))});
+    \fill[blue!75!black] (2.146,2.4) circle (1.6pt);
+
+    % 标注发射固有时等间距但接收间隔拉大
+    \node[left, font=\footnotesize, blue!75!black] at (2.1,2.45) {等固有时脉冲};
+    \draw[<->, thin, orange!85!black] (5.48,3.67) -- (5.48,5.15) node[midway, right, font=\footnotesize] {$\Delta t_{\text{obs}}$ 指数拉长};
+\end{tikzpicture}
+\caption{Schwarzschild $(t,r)$ 坐标图（$r > r_s$）中的自由下落世界线与向外径向光线。下落观者在有限固有时 $\Delta\tau$ 内逼近 $r_s$，但越靠近 $r_s$ 发出的光线需要越长的坐标时间才能爬出势阱，导致远方观者接收脉冲间隔指数膨胀。}
+\label{fig:infall_redshift}
+\end{figure}
+
+\subsection{自由下落光源的频率指数衰减与“视界冻结”的物理机制}
+
+现在我们来严格计算图~\ref{fig:infall_redshift} 所示的观测效应：这位正沿径向自由下落（任意守恒能量 $e > 0$）的观者随身携带着一台固有角频率恒为 $\omega_{\text{em}}$ 的激光发射器，不断向无穷远径向向外发射光信号。无穷远静止观者在接收时刻 $t_{\text{obs}}$ 实际测得的频率 $\omega_\infty(t_{\text{obs}})$ 是多少？
+
+设向外传播的径向光线四波矢为 $k^\mu$。我们需要定出 $k^\mu$ 的显式分量：
+\begin{enumerate}
+    \item 由 Killing 守恒量 $\omega_\infty = -\xi_\mu k^\mu = -k_t = f(r) k^t$，得 $k^t = \frac{\omega_\infty}{f(r)}$。
+    \item 由径向向外类光条件 $g_{\mu\nu} k^\mu k^\nu = -f(r)(k^t)^2 + f(r)^{-1}(k^r)^2 = 0$ 且 $k^r > 0$，得 $k^r = f(r) k^t = +\omega_\infty$。因此逆变与协变波矢分别为：
+    \begin{equation}\label{eq:outgoing_k}
+    k^\mu = \left(\frac{\omega_\infty}{f(r)},\, +\omega_\infty,\, 0,\, 0\right), \qquad
+    k_\mu = g_{\mu\nu}k^\nu = \left(-\omega_\infty,\, +\frac{\omega_\infty}{f(r)},\, 0,\, 0\right).
+    \end{equation}
+\end{enumerate}
+与此同时，自由下落发射者在发射半径 $r_{\text{em}} > r_s$ 处的四速度由式~\eqref{eq:conserved_e} 与式~\eqref{eq:dr_dtau_general} 给出：
+\begin{equation}
+u^\mu = \left(\frac{e}{f(r_{\text{em}})},\, -\sqrt{e^2 - f(r_{\text{em}})},\, 0,\, 0\right).
+\end{equation}
+根据局域频率的协变定义~\eqref{eq:omega_local_def}，发射者在自己随身系中发出的固有频率 $\omega_{\text{em}} = -u^\mu k_\mu$ 为：
+\begin{align}
+\omega_{\text{em}} &= -\left[ \frac{e}{f(r_{\text{em}})}(-\omega_\infty) + \left(-\sqrt{e^2 - f(r_{\text{em}})}\right)\left(\frac{\omega_\infty}{f(r_{\text{em}})}\right) \right] \nonumber\\
+&= \omega_\infty\,\frac{e + \sqrt{e^2 - f(r_{\text{em}})}}{f(r_{\text{em}})}.
+\end{align}
+为了看清分子与分母中 $f(r_{\text{em}})$ 的精确行为，我们将分数上下同乘共轭因子 $\big(e - \sqrt{e^2 - f(r_{\text{em}})}\big)$，分母化为平方差 $e^2 - (e^2 - f(r_{\text{em}})) = f(r_{\text{em}})$，与分子中的 $f(r_{\text{em}})$ 完全约掉！从而得到对任意 $r_{\text{em}} > r_s$ 严格成立的精确红移公式：
+\begin{equation}\label{eq:exact_infall_redshift}
+\frac{\omega_\infty}{\omega_{\text{em}}} = \frac{f(r_{\text{em}})}{e + \sqrt{e^2 - f(r_{\text{em}})}} = e - \sqrt{e^2 - f(r_{\text{em}})}.
+\end{equation}
+让我们检验近视界极限 $r_{\text{em}} \to r_s^+$（此时 $f(r_{\text{em}}) \ll e^2$）。对平方根做一阶泰勒展开 $\sqrt{e^2 - f} = e\sqrt{1 - f/e^2} = e\left[1 - \frac{f}{2e^2} + \mathcal{O}(f^2)\right]$，代入式~\eqref{eq:exact_infall_redshift}：
+\begin{equation}\label{eq:near_horizon_freq_r}
+\frac{\omega_\infty}{\omega_{\text{em}}} = \frac{f(r_{\text{em}})}{2e} + \mathcal{O}\big(f(r_{\text{em}})^2\big) \simeq \frac{r_{\text{em}} - r_s}{2e\,r_s}.
+\end{equation}
+注意对比：静止光源在近视界处的红移因子是 $\sqrt{f(r_{\text{em}})} \propto (r_{\text{em}} - r_s)^{1/2}$（式~\eqref{eq:redshift_inf}），而自由下落光源由于叠加了远离接收者的相对论多普勒红移，红移因子变成了更剧烈的线性幂次 $f(r_{\text{em}})/(2e) \propto (r_{\text{em}} - r_s)^1$！
+
+最后，我们把式~\eqref{eq:near_horizon_freq_r} 中的发射半径 $r_{\text{em}}$ 换算成远方观者在固定大半径 $r_{\text{obs}} \gg r_s$ 处的\emph{实际接收时间} $t_{\text{obs}}$。这一步有两个独立的延迟贡献需要一并算清（一处来自发射世界线本身的 $t_{\text{em}}(r_{\text{em}})$，另一处来自向外光线爬出势阱的飞行时间），不能漏掉其中一半：
+\begin{enumerate}
+    \item \textbf{发射时刻 $t_{\text{em}}$ 与 $r_{\text{em}}$ 的关系}：对一般能量 $e > 0$，近视界处 $\frac{\dd t_{\text{em}}}{\dd r_{\text{em}}} = \frac{e/f(r_{\text{em}})}{-\sqrt{e^2 - f(r_{\text{em}})}} = -\frac{1}{f(r_{\text{em}})}\left[1 + \mathcal{O}(f)\right]$。积分给出：
+    \begin{equation}
+    t_{\text{em}}(r_{\text{em}}) = -r_s \ln\left(\frac{r_{\text{em}} - r_s}{r_s}\right) + C_1 + \mathcal{O}(r_{\text{em}} - r_s).
+    \end{equation}
+    \item \textbf{光线从 $r_{\text{em}}$ 传到 $r_{\text{obs}}$ 的坐标飞行时间}：对向外类光轨迹~\eqref{eq:radial_null_ode} 积分，将 $\frac{1}{1 - r_s/r} = \frac{r}{r - r_s} = 1 + \frac{r_s}{r - r_s}$ 代入：
+    \begin{align}
+    t_{\text{obs}} - t_{\text{em}} &= \int_{r_{\text{em}}}^{r_{\text{obs}}} \left(1 + \frac{r_s}{r - r_s}\right)\dd r
+    = (r_{\text{obs}} - r_{\text{em}}) + r_s \ln\left(\frac{r_{\text{obs}} - r_s}{r_{\text{em}} - r_s}\right) \nonumber\\
+    &= -r_s \ln\left(\frac{r_{\text{em}} - r_s}{r_s}\right) + C_2 + \mathcal{O}(r_{\text{em}} - r_s),
+    \end{align}
+    其中 $C_2 = r_{\text{obs}} - r_s + r_s \ln\frac{r_{\text{obs}} - r_s}{r_s}$ 是仅依赖于接收位置的常数。
+\end{enumerate}
+把两段延迟相加，消去 $t_{\text{em}}$，得到接收时刻 $t_{\text{obs}}$ 与发射半径 $r_{\text{em}}$ 之间的双倍对数关系（系数是 $-2r_s$ 而非 $-r_s$！）：
+\begin{equation}\label{eq:tobs_double_log}
+t_{\text{obs}} = -2r_s \ln\left(\frac{r_{\text{em}} - r_s}{r_s}\right) + (C_1 + C_2) + \mathcal{O}(r_{\text{em}} - r_s)
+\quad \Longrightarrow \quad
+\frac{r_{\text{em}} - r_s}{r_s} \simeq \text{const} \cdot \exp\!\left(-\frac{t_{\text{obs}}}{2r_s}\right).
+\end{equation}
+将式~\eqref{eq:tobs_double_log} 代回近视界频率公式~\eqref{eq:near_horizon_freq_r}，立即得到远方观者在晚期 $t_{\text{obs}} \to +\infty$ 接收到的频率随时间的普适指数红移律：
+\begin{equation}\label{eq:late_time_redshift}
+\omega_\infty(t_{\text{obs}}) \propto \omega_{\text{em}} \exp\!\left(-\frac{t_{\text{obs}}}{2r_s}\right) = \omega_{\text{em}} \exp\!\left(-\frac{t_{\text{obs}}}{4G_N M}\right).
+\end{equation}
+这里指数衰减的特征时间尺度 $2r_s = 4G_N M$ 完全不依赖于下落物体的初速度或能量参数 $e$，只由黑洞几何本身的尺度 $r_s$ 决定（在后续 BH-I-06 与 BH-I-11 中我们将看到，指数上的系数 $\frac{1}{2r_s} = \frac{1}{4G_N M}$ 正是 Schwarzschild 视界的表面引力 $\kappa$，这一晚期指数红移正是弯曲时空量子场涌现出 Hawking 热谱的经典几何根源）。
+
+至此，“无穷远观者看到物体在视界处冻结”的全部物理真相已经水落石出：
+\begin{itemize}
+    \item 下落观者在跨过 $r = r_s$ 的那一刻（设对应随身固有时 $\tau = \tau_H$），其世界线早已真实地进入了 $r < r_s$ 的内部区域；他在 $\tau < \tau_H$ 期间发出的总光子数是完全有限的。
+    \item 之所以远方观者在任意大的 $t_{\text{obs}}$ 似乎还能“看到”他在 $r_s$ 外侧，是因为他在 $\tau \to \tau_H^-$ 前夕最后发出的那批有限光子在近视界强引力场中爬行极慢，被拉伸摊薄到了整个半无穷时间轴 $t_{\text{obs}} \in (t_0, +\infty)$ 上。
+    \item 由于接收频率按 $e^{-t_{\text{obs}}/(4G_N M)}$ 指数跌落，单个光子能量 $\hbar\omega_\infty$ 与光子到达率双双按 $e^{-t_{\text{obs}}/(4G_N M)}$ 衰减（总接收功率按 $e^{-t_{\text{obs}}/(2G_N M)}$ 衰减）。对于质量为太阳质量量级的黑洞，$4G_N M / c^3 \approx 2 \times 10^{-5}\,\text{s}$——在短短不到一毫秒内，下落光源就会红移到低于任何射电望远镜灵敏度极限并彻底变黑消失，绝不是像一幅恒定亮度的静止照片一样一直亮在视界上。
+\end{itemize}
+
+---
+
+\section{坐标奇点与真奇点：曲率不变量与局域潮汐力}
+
+在第 3 节中，自由下落观者在有限固有时内穿过了 $r = r_s$，却在 $r = 0$ 处走到了公式的尽头。要从微分几何上严格区分这两处的本质差异，我们不能依赖任何特定坐标系下的度规分量 $g_{\mu\nu}$，而必须检验\emph{由曲率张量缩并而成的标量不变量}以及\emph{自由下落观者身体各部位承受的局域潮汐力}。如果某个曲率标量在某极限下趋于无穷大，那么无论做怎样光滑的可逆坐标变换 $x^\mu \to x'^\mu$，标量的数值都不会改变，该处就必定是时空流形无法光滑延拓的\emph{真曲率奇点}（curvature singularity）。
+
+\subsection{为什么不能用 $R$ 或 $R_{\mu\nu}R^{\mu\nu}$？——Kretschmann 标量的构造与计算}
+
+读者首先想到的曲率标量往往是标量曲率 $R = g^{\mu\nu}R_{\mu\nu}$ 或 Ricci 平方 $R_{\mu\nu}R^{\mu\nu}$。然而，Schwarzschild 度规是真空爱因斯坦场方程 $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}R g_{\mu\nu} = 0$ 的解。对其缩并得 $R = 0$，代回即知在所有 $r > 0$ 的流形点上恒有：
+\begin{equation}
+R_{\mu\nu} = 0 \quad \Longrightarrow \quad R = 0, \qquad R_{\mu\nu}R^{\mu\nu} = 0.
+\end{equation}
+这两个标量恒为零，完全无法反映真空引力场的时空弯曲（真空引力场的弯曲全部储存在无迹的 Weyl 张量，亦即此处的全 Riemann 张量 $R_{\mu\nu\rho\sigma}$ 中）。因此，能够探测真空曲率的最低阶非平凡标量不变量是全 Riemann 张量的完全平方——\textbf{Kretschmann 标量}：
+\begin{equation}\label{eq:kretschmann_def}
+\mathcal{K} \equiv R_{\mu\nu\rho\sigma} R^{\mu\nu\rho\sigma}.
+\end{equation}
+
+在正交标架~\eqref{eq:static_tetrad}（满足 $\eta^{\hat{a}\hat{b}} e_{\hat{a}}{}^\mu e_{\hat{b}}{}^\nu = g^{\mu\nu}$）中计算 $\mathcal{K}$ 最为透明且物理意义最直观，因为标量缩并在正交标架下与在坐标基下完全相等：$\mathcal{K} = R_{\hat{a}\hat{b}\hat{c}\hat{d}} R^{\hat{a}\hat{b}\hat{c}\hat{d}}$。对于一般四维静态球对称度规 $\dd s^2 = -f(r)\,\dd t^2 + f(r)^{-1}\,\dd r^2 + r^2(\dd\theta^2 + \sin^2\theta\,\dd\phi^2)$，利用球对称性（混合三个不同指标的分量如 $R_{\hat{t}\hat{r}\hat{t}\hat{\theta}}$ 在角度反演下必为零）与反对称性 $R_{\hat{a}\hat{b}\hat{c}\hat{d}} = -R_{\hat{b}\hat{a}\hat{c}\hat{d}} = -R_{\hat{a}\hat{b}\hat{d}\hat{c}} = R_{\hat{c}\hat{d}\hat{a}\hat{b}}$，非零独立的正交标架 Riemann 分量仅剩以下 6 个对角二平面曲率（由 Cartan 第二结构方程 $\mathcal{R}^{\hat{a}}{}_{\hat{b}} = \dd\omega^{\hat{a}}{}_{\hat{b}} + \omega^{\hat{a}}{}_{\hat{c}}\wedge\omega^{\hat{c}}{}_{\hat{b}}$ 给出，推导步骤与下面第~\ref{subsec:cartan_detail} 小节紧接列出的旋量联络直算完全对应）：
+\begin{subequations}\label{eq:tetrad_riemann_general}
+\begin{align}
+R_{\hat{t}\hat{r}\hat{t}\hat{r}} &= \frac{f''(r)}{2}, \\
+R_{\hat{t}\hat{\theta}\hat{t}\hat{\theta}} = R_{\hat{t}\hat{\phi}\hat{t}\hat{\phi}} &= \frac{f'(r)}{2r}, \\
+R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}} = R_{\hat{r}\hat{\phi}\hat{r}\hat{\phi}} &= -\frac{f'(r)}{2r}, \\
+R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}} &= \frac{1 - f(r)}{r^2}.
+\end{align}
+\end{subequations}
+
+\subsubsection*{显式复核（正交余标架外微分一步直算）}\label{subsec:cartan_detail}
+为了让读者在纸上不跳步地核实式~\eqref{eq:tetrad_riemann_general} 的系数与正负号，我们快速写出余标架 1-形式 $e^{\hat{a}}$（满足 $\dd s^2 = \eta_{\hat{a}\hat{b}} e^{\hat{a}} \otimes e^{\hat{b}}$）：
+\begin{equation}
+e^{\hat{t}} = f^{1/2}\,\dd t, \qquad e^{\hat{r}} = f^{-1/2}\,\dd r, \qquad e^{\hat{\theta}} = r\,\dd\theta, \qquad e^{\hat{\phi}} = r\sin\theta\,\dd\phi.
+\end{equation}
+取外微分（记撇号为对 $r$ 求导，并用 $e^{\hat{a}}$ 代回 $\dd t, \dd r, \dd\theta, \dd\phi$）：
+\begin{align*}
+\dd e^{\hat{t}} &= \frac{1}{2}f^{-1/2}f'\,\dd r \wedge \dd t = -\frac{f'}{2}\,e^{\hat{t}} \wedge e^{\hat{r}}, &
+\dd e^{\hat{r}} &= 0, \\
+\dd e^{\hat{\theta}} &= \dd r \wedge \dd\theta = \frac{f^{1/2}}{r}\,e^{\hat{r}} \wedge e^{\hat{\theta}}, &
+\dd e^{\hat{\phi}} &= \sin\theta\,\dd r \wedge \dd\phi + r\cos\theta\,\dd\theta \wedge \dd\phi = \frac{f^{1/2}}{r}\,e^{\hat{r}} \wedge e^{\hat{\phi}} + \frac{\cot\theta}{r}\,e^{\hat{\theta}} \wedge e^{\hat{\phi}}.
+\end{align*}
+由无挠第一结构方程 $\dd e^{\hat{a}} + \omega^{\hat{a}}{}_{\hat{b}} \wedge e^{\hat{b}} = 0$ 及度规相容条件 $\omega_{\hat{a}\hat{b}} = -\omega_{\hat{b}\hat{a}}$（注意 $\omega^{\hat{t}}{}_{\hat{i}} = +\omega^{\hat{i}}{}_{\hat{t}}$ 而空间指标 $\omega^{\hat{i}}{}_{\hat{j}} = -\omega^{\hat{j}}{}_{\hat{i}}$），唯一读出非零联络 1-形式：
+\begin{equation}
+\omega^{\hat{t}}{}_{\hat{r}} = \omega^{\hat{r}}{}_{\hat{t}} = \frac{f'}{2f^{1/2}}\,e^{\hat{t}} = \frac{f'}{2}\,\dd t, \qquad
+\omega^{\hat{\theta}}{}_{\hat{r}} = -\omega^{\hat{r}}{}_{\hat{\theta}} = \frac{f^{1/2}}{r}\,e^{\hat{\theta}} = f^{1/2}\,\dd\theta, \qquad
+\omega^{\hat{\phi}}{}_{\hat{r}} = f^{1/2}\,\dd\phi, \qquad
+\omega^{\hat{\phi}}{}_{\hat{\theta}} = \cos\theta\,\dd\phi.
+\end{equation}
+按约定 $[\nabla_\mu, \nabla_\nu]V^\rho = R^\rho{}_{\sigma\mu\nu}V^\sigma$，曲率 2-形式 $\mathcal{R}^{\hat{a}}{}_{\hat{b}} \equiv \frac{1}{2} R^{\hat{a}}{}_{\hat{b}\hat{c}\hat{d}}\,e^{\hat{c}} \wedge e^{\hat{d}} = \dd\omega^{\hat{a}}{}_{\hat{b}} + \omega^{\hat{a}}{}_{\hat{c}} \wedge \omega^{\hat{c}}{}_{\hat{b}}$ 逐项算出：
+\begin{align*}
+\mathcal{R}^{\hat{t}}{}_{\hat{r}} &= \dd\left(\frac{f'}{2}\,\dd t\right) + 0 = \frac{f''}{2}\,\dd r \wedge \dd t = -\frac{f''}{2}\,e^{\hat{t}} \wedge e^{\hat{r}}
+\implies R^{\hat{t}}{}_{\hat{r}\hat{t}\hat{r}} = -\frac{f''}{2} \implies R_{\hat{t}\hat{r}\hat{t}\hat{r}} = \eta_{\hat{t}\hat{t}} R^{\hat{t}}{}_{\hat{r}\hat{t}\hat{r}} = +\frac{f''}{2}, \\
+\mathcal{R}^{\hat{t}}{}_{\hat{\theta}} &= 0 + \omega^{\hat{t}}{}_{\hat{r}} \wedge \omega^{\hat{r}}{}_{\hat{\theta}} = \left(\frac{f'}{2f^{1/2}} e^{\hat{t}}\right) \wedge \left(-\frac{f^{1/2}}{r} e^{\hat{\theta}}\right) = -\frac{f'}{2r}\,e^{\hat{t}} \wedge e^{\hat{\theta}}
+\implies R_{\hat{t}\hat{\theta}\hat{t}\hat{\theta}} = +\frac{f'}{2r}, \\
+\mathcal{R}^{\hat{r}}{}_{\hat{\theta}} &= \dd\left(-f^{1/2}\,\dd\theta\right) + 0 = -\frac{f'}{2f^{1/2}}\,\dd r \wedge \dd\theta = -\frac{f'}{2r}\,e^{\hat{r}} \wedge e^{\hat{\theta}}
+\implies R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}} = \eta_{\hat{r}\hat{r}} R^{\hat{r}}{}_{\hat{\theta}\hat{r}\hat{\theta}} = -\frac{f'}{2r}, \\
+\mathcal{R}^{\hat{\theta}}{}_{\hat{\phi}} &= \dd(-\cos\theta\,\dd\phi) + \omega^{\hat{\theta}}{}_{\hat{r}} \wedge \omega^{\hat{r}}{}_{\hat{\phi}} = \sin\theta\,\dd\theta\wedge\dd\phi - f\,\dd\theta\wedge\dd\phi = \frac{1 - f}{r^2}\,e^{\hat{\theta}} \wedge e^{\hat{\phi}}
+\implies R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}} = +\frac{1 - f}{r^2},
+\end{align*}
+其余 $\hat{\phi}$ 分量由轴对称替换 $\hat{\theta} \to \hat{\phi}$ 直接得到，式~\eqref{eq:tetrad_riemann_general} 全部证毕。（顺便核验 Ricci 缩并：$R_{\hat{t}\hat{t}} = R^{\hat{r}}{}_{\hat{t}\hat{r}\hat{t}} + 2 R^{\hat{\theta}}{}_{\hat{t}\hat{\theta}\hat{t}} = \frac{f''}{2} + \frac{f'}{r}$，代入 $f = 1 - r_s/r$ 得 $\frac{-2r_s/r^3}{2} + \frac{r_s/r^2}{r} = 0$，分毫不差。）
+
+将四维 Schwarzschild 的 $f(r) = 1 - \frac{r_s}{r}$、$f'(r) = \frac{r_s}{r^2}$、$f''(r) = -\frac{2r_s}{r^3}$ 代入式~\eqref{eq:tetrad_riemann_general}，得到异常对称的 6 个独立分量：
+\begin{equation}\label{eq:schwarzschild_tetrad_riemann}
+R_{\hat{t}\hat{r}\hat{t}\hat{r}} = -\frac{r_s}{r^3}, \qquad
+R_{\hat{t}\hat{\theta}\hat{t}\hat{\theta}} = R_{\hat{t}\hat{\phi}\hat{t}\hat{\phi}} = +\frac{r_s}{2r^3}, \qquad
+R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}} = R_{\hat{r}\hat{\phi}\hat{r}\hat{\phi}} = -\frac{r_s}{2r^3}, \qquad
+R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}} = +\frac{r_s}{r^3}.
+\end{equation}
+现在求全缩并 $\mathcal{K} = R_{\hat{a}\hat{b}\hat{c}\hat{d}} R^{\hat{a}\hat{b}\hat{c}\hat{d}}$。注意指标升降规则与置换重数：
+\begin{itemize}
+    \item 对于每一组固定无序指标对 $\{\hat{a},\hat{b}\}$（$\hat{a} \neq \hat{b}$），在求和 $\sum_{\hat{a},\hat{b},\hat{c},\hat{d}}$ 中前两个指标 $(\hat{a},\hat{b})$ 有 $2$ 种反对称排序，后两个指标 $(\hat{c},\hat{d})$ 也有 $2$ 种反对称排序，因此每一个独立二平面分量都以重数 $2 \times 2 = 4$ 出现；
+    \item 当包含一个时间指标 $\hat{t}$ 与一个空间指标 $\hat{i}$ 时，$R^{\hat{t}\hat{i}\hat{t}\hat{i}} = \eta^{\hat{t}\hat{t}}\eta^{\hat{i}\hat{i}}\eta^{\hat{t}\hat{t}}\eta^{\hat{i}\hat{i}} R_{\hat{t}\hat{i}\hat{t}\hat{i}} = (-1)^2 (+1)^2 R_{\hat{t}\hat{i}\hat{t}\hat{i}} = +R_{\hat{t}\hat{i}\hat{t}\hat{i}}$；当全为空间指标时显然也是 $+R_{\hat{i}\hat{j}\hat{i}\hat{j}}$。也就是说，每一项缩并都是严格的正平方和！
+\end{itemize}
+把式~\eqref{eq:schwarzschild_tetrad_riemann} 的 6 个独立分量平方乘以重数 4 求和：
+\begin{align}\label{eq:kretschmann_result}
+\mathcal{K} = R_{\mu\nu\rho\sigma} R^{\mu\nu\rho\sigma}
+&= 4\left[ \left(R_{\hat{t}\hat{r}\hat{t}\hat{r}}\right)^2 + 2\left(R_{\hat{t}\hat{\theta}\hat{t}\hat{\theta}}\right)^2 + 2\left(R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}}\right)^2 + \left(R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}}\right)^2 \right] \nonumber\\
+&= 4\left[ \frac{r_s^2}{r^6} + 2\cdot\frac{r_s^2}{4r^6} + 2\cdot\frac{r_s^2}{4r^6} + \frac{r_s^2}{r^6} \right]
+= 4 \times \frac{3r_s^2}{r^6} \nonumber\\
+&= \frac{12 r_s^2}{r^6} = \frac{48 G_N^2 M^2}{r^6}.
+\end{align}
+
+式~\eqref{eq:kretschmann_result} 一锤定音地解决了本讲的核心几何判别问题：
+\begin{enumerate}
+    \item \textbf{在视界 $r = r_s$ 处}：代入 $r = r_s = 2G_N M$，得
+    \begin{equation}\label{eq:kretschmann_horizon}
+    \left.\mathcal{K}\right|_{r = r_s} = \frac{12}{r_s^4} = \frac{3}{4 G_N^4 M^4} < \infty.
+    \end{equation}
+    事实上，不仅 $\mathcal{K}$ 有限，所有由 Riemann 张量及其任意阶协变导数构造的标量不变量在 $r = r_s$ 处均完全有限。因此，$r = r_s$ \textbf{纯粹是 Schwarzschild 坐标系 $(t,r)$ 的坐标奇点}（下一讲 BH-I-02 我们将通过乌龟坐标、Eddington–Finkelstein 与 Kruskal 变换显式消除这一度规奇异性）。更重要的是，式~\eqref{eq:kretschmann_horizon} 与黑洞质量的四次方成反比：黑洞质量 $M$ 越大，视界处的时空曲率反而越小！
+    \item \textbf{在中心 $r \to 0$ 处}：$\mathcal{K} = \frac{48 G_N^2 M^2}{r^6} \to +\infty$。没有任何光滑微分同胚能抹平标量的无穷大发散，因此 $r = 0$（注意在 $r < r_s$ 内部 $r$ 是类时坐标，故 $r = 0$ 不是空间中的一个点，而是位于未来的一条类空超曲面边界！）是经典的\textbf{真曲率奇点}。
+\end{enumerate}
+
+\subsection{自由下落观者的局域潮汐力（测地线偏离）}
+
+为了把抽象的标量 $\mathcal{K} \propto r_s^2 / r^6$ 还原为自由下落宇航员切身感受到的物理力，我们最后计算他身体头脚与左右两侧承受的\emph{局域潮汐加速度}。
+
+设宇航员质心沿第 3 节的径向自由下落测地线 $u^\mu(\tau)$ 运动，身体各部位相对质心的无穷小空间偏离四向量为 $s^\mu$（满足正交条件 $u_\mu s^\mu = 0$）。根据测地线偏离方程（Jacobi 方程），偏离向量的二阶固有时协变导数为：
+\begin{equation}\label{eq:geodesic_deviation}
+\frac{D^2 s^\mu}{\dd\tau^2} = -R^\mu{}_{\nu\rho\sigma} u^\nu s^\rho u^\sigma.
+\end{equation}
+我们在下落宇航员自己的随身平行输运正交标架 $\{e_{\tilde{0}}{}^\mu = u^\mu,\, e_{\tilde{r}}{}^\mu,\, e_{\tilde{\theta}}{}^\mu,\, e_{\tilde{\phi}}{}^\mu\}$ 中读取潮汐张量 $E_{\tilde{i}\tilde{j}} \equiv R_{\tilde{0}\tilde{i}\tilde{0}\tilde{j}}$。因为下落宇航员系与同一点静止标架~\eqref{eq:static_tetrad}（在 $r > r_s$ 时）仅仅相差一个沿纯径向 $(t,r)$ 二维平面的洛伦兹助推（boost）：
+\begin{equation}
+e_{\tilde{0}} = \gamma\,e_{\hat{t}} - \gamma v\,e_{\hat{r}}, \qquad
+e_{\tilde{r}} = -\gamma v\,e_{\hat{t}} + \gamma\,e_{\hat{r}}, \qquad
+e_{\tilde{\theta}} = e_{\hat{\theta}}, \qquad
+e_{\tilde{\phi}} = e_{\hat{\phi}},
+\end{equation}
+其中 $\gamma^2(1 - v^2) = 1$（即 $e^2 / f - (e^2 - f)/f = 1$）。令人惊喜的是，径向洛伦兹助推丝毫不改变潮汐分量！逐项检验如下：
+\begin{enumerate}
+    \item \textbf{径向（头脚）分量}：因为二维反对称 2-形式 $e_{\tilde{0}} \wedge e_{\tilde{r}} = \gamma^2(1 - v^2)\,e_{\hat{t}} \wedge e_{\hat{r}} = e_{\hat{t}} \wedge e_{\hat{r}}$ 在同一二维平面内的保向洛伦兹变换下严格不变，故
+    \begin{equation}
+    R_{\tilde{0}\tilde{r}\tilde{0}\tilde{r}} = R_{\hat{t}\hat{r}\hat{t}\hat{r}} = -\frac{r_s}{r^3}.
+    \end{equation}
+    \item \textbf{横向（左右肩部）分量}：展开 $e_{\tilde{0}}$ 并利用混合分量 $R_{\hat{t}\hat{\theta}\hat{r}\hat{\theta}} = 0$ 以及式~\eqref{eq:schwarzschild_tetrad_riemann} 中的特殊对称关系 $R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}} = -R_{\hat{t}\hat{\theta}\hat{t}\hat{\theta}} = -\frac{r_s}{2r^3}$：
+    \begin{equation}
+    R_{\tilde{0}\tilde{\theta}\tilde{0}\tilde{\theta}} = \gamma^2 R_{\hat{t}\hat{\theta}\hat{t}\hat{\theta}} + \gamma^2 v^2 R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}}
+    = \gamma^2 \left(\frac{r_s}{2r^3}\right) + \gamma^2 v^2 \left(-\frac{r_s}{2r^3}\right)
+    = \gamma^2(1 - v^2)\,\frac{r_s}{2r^3} = +\frac{r_s}{2r^3},
+    \end{equation}
+    同理 $R_{\tilde{0}\tilde{\phi}\tilde{0}\tilde{\phi}} = +\frac{r_s}{2r^3}$。结果完全独立于助推因子 $\gamma$ 与能量 $e$，因此在 $r > r_s$、$r = r_s$ 乃至 $0 < r < r_s$ 全域光滑适用！
+\end{enumerate}
+
+将此结果代回测地线偏离方程~\eqref{eq:geodesic_deviation}（在平行输运正交标架中 $\frac{D^2 s^{\tilde{i}}}{\dd\tau^2} = \frac{\dd^2 s^{\tilde{i}}}{\dd\tau^2} = -R_{\tilde{0}\tilde{i}\tilde{0}\tilde{j}} s^{\tilde{j}}$），立即得到下落宇航员身体在三个正交方向上的局域相对潮汐加速度：
+\begin{equation}\label{eq:spaghettification}
+\frac{\dd^2 s^{\tilde{r}}}{\dd\tau^2} = +\frac{r_s}{r^3}\,s^{\tilde{r}} = +\frac{2G_N M}{r^3}\,s^{\tilde{r}}, \qquad
+\frac{\dd^2 s^{\tilde{\theta}}}{\dd\tau^2} = -\frac{G_N M}{r^3}\,s^{\tilde{\theta}}, \qquad
+\frac{\dd^2 s^{\tilde{\phi}}}{\dd\tau^2} = -\frac{G_N M}{r^3}\,s^{\tilde{\phi}}.
+\end{equation}
+这正是著名的径向拉伸与横向挤压（spaghettification）：
+\begin{itemize}
+    \item 在跨过视界 $r = r_s = 2G_N M$ 的瞬间，身高 $\ell$ 的宇航员头脚之间的潮汐加速度差为 $\left.\Delta a_{\text{tidal}}\right|_{r_s} = \frac{\ell}{4 G_N^2 M^2}$。对于超大质量黑洞（如 $M \sim 10^9 M_\odot$），视界处的潮汐加速度比地球表面的潮汐还微弱得多，自由下落观者在跨过视界的那一刻随身仪器没有任何特殊跳变，完全察觉不到自己已经越过了不可返回的边界。
+    \item 然而一旦进入 $r < r_s$，在最多不超过 $\Delta\tau \le \frac{\pi}{2}r_s$（对 $e \le 1$；更精确地，在 $r < r_s$ 内由 $(\dd r/\dd\tau)^2 = e^2 + |f(r)| \ge \frac{r_s}{r} - 1$ 可证对任意曲线——包括开足火箭试图外冲的非测地线运动——最大存活固有时上限为 $\Delta\tau_{\max} = \frac{\pi}{2} r_s = \pi G_N M$）的剩余固有时间内，$r \to 0^+$，潮汐张量分量按 $r^{-3}$ 发散至无穷大，任何有限强度的扩展物体都会在抵达 $r = 0$ 前被无限大的径向拉伸力与横向挤压力彻底撕碎。
+\end{itemize}
+
+---
+
+\section*{本讲小结与易混点收束}
+
+我们将本讲建立的物理图景与最易混淆的三组概念对照归纳如下：
+\begin{enumerate}
+    \item \textbf{坐标时间 $t \to \infty$ vs.\ 随身固有时 $\Delta\tau < \infty$}：$t(r)$ 在 $r \to r_s^+$ 处的对数发散仅仅说明 Schwarzschild 等 $t$ 切片在视界处堆积失灵，以及向外发出的光信号爬出引力势阱需要指数增长的延迟时间；下落物体自身的物理演化由固有时 $\tau$ 度量，它在有限固有时内平滑穿过视界。
+    \item \textbf{悬停固有加速度发散 vs.\ 自由下落潮汐力有限}：静止观者在 $r \to r_s^+$ 时固有加速度 $a_{\text{prop}} = \frac{r_s}{2r^2\sqrt{1 - r_s/r}} \to \infty$，这是因为 $r = r_s$ 本身已变成类光曲面，试图停留在类光曲面上需要趋于光速的局域逃逸；而自由下落观者顺应测地线运动（$a^\mu = 0$），他感受到的局域几何曲率是潮汐力 $\sim r_s / r^3$，在 $r = r_s$ 处完全有限（$\sim r_s^{-2}$），仅在真奇点 $r \to 0$ 时才发散。
+    \item \textbf{静止红移 $\sqrt{f}$ vs.\ 下落红移 $\propto f/(2e)$}：固定半径悬停光源的远方红移比为 $\omega_\infty / \omega_{\text{em}} = \sqrt{1 - r_s/r_{\text{em}}}$；而自由下落光源叠加了背离远方观者的多普勒红移，近视界处给出 $\omega_\infty / \omega_{\text{em}} \simeq \frac{r_{\text{em}} - r_s}{2e r_s}$，换算为远方接收时间 $t_{\text{obs}}$ 后表现为普适指数衰减 $e^{-t_{\text{obs}}/(2r_s)}$。
+\end{enumerate}
+
+既然 $(t,r)$ 坐标系把一个局部完全光滑的时空区域硬生生切裂在了 $r = r_s$ 处，我们自然要问：如何重新选择时间和径向坐标，使光锥在视界处不再“挤压闭合”，从而在数学上光滑地跨越 $r = r_s$ 并看清完整最大延拓时空的全局因果结构？这正是下一讲 \textbf{BH-I-02（光锥倾倒、Eddington–Finkelstein 与 Kruskal 最大延拓）} 的出发点。
+
+---
+
+\section*{思考与演算}
+
+\begin{exercise}[内部区域 $r < r_s$ 的最大存活固有时上限]
+一旦宇航员跨过视界进入内部区域 $0 < r < r_s$，如果他不再保持自由下落，而是立刻以最大功率点燃火箭推进器试图向外减速“悬停”，能否延长自己坠入奇点 $r = 0$ 前的存活固有时？请严格证明：对于 $0 < r < r_s$ 内的\textbf{任意}未来指向类时世界线（无论是否测地线、无论火箭如何加速），从 $r = r_s^-$ 到 $r = 0$ 经历的固有时间满足严格不等式
+\begin{equation}
+\Delta\tau \le \pi G_N M = \frac{\pi}{2} r_s,
+\end{equation}
+并指出何时取等号（即怎样操作火箭才能活得最久）。
+\end{exercise}
+
+\begin{proof}[解答]
+在内部区域 $0 < r < r_s$ 中，令 $|f(r)| \equiv \frac{r_s}{r} - 1 > 0$。此时度规写为：
+\begin{equation}
+\dd s^2 = -\frac{\dd r^2}{\frac{r_s}{r} - 1} + \left(\frac{r_s}{r} - 1\right)\dd t^2 + r^2\left(\dd\theta^2 + \sin^2\theta\,\dd\phi^2\right).
+\end{equation}
+对于任意未来指向类时世界线，固有时微元满足 $\dd\tau^2 = -\dd s^2 > 0$，即：
+\begin{equation}
+\dd\tau^2 = \frac{\dd r^2}{\frac{r_s}{r} - 1} - \left(\frac{r_s}{r} - 1\right)\dd t^2 - r^2\left(\dd\theta^2 + \sin^2\theta\,\dd\phi^2\right).
+\end{equation}
+观察上式右侧后两项：在 $0 < r < r_s$ 内，$\left(\frac{r_s}{r} - 1\right)\dd t^2 \ge 0$ 且 $r^2\dd\Omega_2^2 \ge 0$！因此，任何非零的 $\dd t$、$\dd\theta$ 或 $\dd\phi$ 变化都只会\emph{减小} $\dd\tau^2$。由此得到逐点成立的不等式：
+\begin{equation}
+\dd\tau \le \frac{|\dd r|}{\sqrt{\frac{r_s}{r} - 1}} = -\frac{\dd r}{\sqrt{\frac{r_s}{r} - 1}} \qquad (\text{未来指向要求 }\dd r < 0).
+\end{equation}
+将该不等式从 $r = r_s$ 积分到 $r = 0$，直接套用正文式~\eqref{eq:cycloid_tau_explicit}--\eqref{eq:cycloid_total_tau} 中令 $r_0 = r_s$ 的摆线积分结果：
+\begin{equation}
+\Delta\tau \le \int_0^{r_s} \sqrt{\frac{r}{r_s - r}}\,\dd r = \frac{\pi}{2} r_s = \pi G_N M.
+\end{equation}
+取等号当且仅当沿整条内部世界线恒有 $\dd t = 0, \dd\theta = 0, \dd\phi = 0$。对照式~\eqref{eq:conserved_e}（$e = f(r)\frac{\dd t}{\dd\tau}$），$\dd t = 0$ 恰对应守恒参数 $e = 0$ 的\textbf{零能量径向测地线}（即恰好在视界 $r \to r_s^+$ 处由静止极限释放的自由下落轨道）！相反，如果一位原本以 $e = 1$ 落入视界的宇航员要想延长寿命，他开动火箭的目的不是徒劳地对抗 $r$ 减小（这不可能），而是沿着减小 $|\dd t/\dd\tau|$ 的方向把自己的守恒动量分量 $p_t = -e$ 制动到 $0$，即便瞬间制动成功，最多也只能活 $\pi G_N M$；若胡乱朝相反方向点火增大 $|\dd t/\dd\tau|$，反而会更快撞上奇点。
+\end{proof}
+
+\begin{exercise}[下落观者接收无穷远星光的蓝移还是红移？]
+在第 3.3 节中，我们计算了自由下落观者\emph{向外发射}光信号到达无穷远时的指数红移。反过来，假设无穷远星空背景向黑洞方向持续发射角频率恒为 $\omega_\infty$ 的径向\emph{向内}单色星光。一位从无穷远处由静止释放（$e = 1$）的径向自由下落观者在穿过视界 $r = r_s$ 的那一刻，用随身光谱仪测得这束迎面（或从背后追来）星光的局域频率 $\omega_{\text{infall}}(r_s)$ 是无穷远发射频率 $\omega_\infty$ 的多少倍？它是无穷大蓝移、有限蓝移，还是有限红移？
+\end{exercise}
+
+\begin{proof}[解答]
+首先注意物理图像：这束星光与下落观者同为\emph{径向向内}运动，因此星光是从下落观者的\textbf{背后（外侧大半径方向）追上来}照在他后背接收器上的！
+
+我们写出向内径向光线（$\dd\theta = \dd\phi = 0, k^r < 0$）的四波矢。由 Killing 守恒量 $-\xi_\mu k^\mu = -k_t = \omega_\infty$，得 $k^t = \frac{\omega_\infty}{f(r)}$；由向内类光条件 $-f(r)(k^t)^2 + f(r)^{-1}(k^r)^2 = 0$ 且 $k^r < 0$，得 $k^r = -\omega_\infty$。于是协变波矢分量为（在 $r > r_s$ 处）：
+\begin{equation}
+k_\mu = \left(-\omega_\infty,\, -\frac{\omega_\infty}{f(r)},\, 0,\, 0\right).
+\end{equation}
+对 $e = 1$ 的向内自由下落观者，其逆变四速度为 $u^\mu = \left(\frac{1}{f(r)},\, -\sqrt{1 - f(r)},\, 0,\, 0\right)$。计算局域测量频率 $\omega_{\text{infall}}(r) = -u^\mu k_\mu$，再次利用共轭因式精确约去分母中的 $f(r)$：
+\begin{align}
+\omega_{\text{infall}}(r) &= -\left[ \frac{1}{f(r)}(-\omega_\infty) + \left(-\sqrt{1 - f(r)}\right)\left(-\frac{\omega_\infty}{f(r)}\right) \right] \nonumber\\
+&= \omega_\infty\,\frac{1 - \sqrt{1 - f(r)}}{f(r)}
+= \frac{\omega_\infty}{1 + \sqrt{1 - f(r)}} = \frac{\omega_\infty}{1 + \sqrt{r_s/r}}.
+\end{align}
+这个解析式从 $r = \infty$ 到 $r \to 0^+$ 全程光滑！令 $r \to r_s$，立即读出穿过视界瞬间的精确结果：
+\begin{equation}
+\omega_{\text{infall}}(r_s) = \frac{1}{2}\,\omega_\infty.
+\end{equation}
+结论：既不是无穷大蓝移（那种无穷大蓝移 $\omega_{\text{stat}} = \omega_\infty / \sqrt{f(r)} \to \infty$ 只发生在试图抗拒引力硬撑在 $r \to r_s^+$ 处的静止观者身上），也不是蓝移，而是精确衰减一半的\textbf{有限红移}（$\frac{1}{2}\omega_\infty$）！物理原因十分直观：虽然光子向内坠入引力势阱获得了引力蓝移，但自由下落观者自己也在加速向内坠落（在视界处相对于静止标架局域速度趋于光速），逃离背后追光的多普勒红移压倒了引力蓝移，二者精确抵消掉 $1/f(r)$ 的奇异性，最终留下平滑的因子 $1/2$。
+\end{proof}
+
+\end{document}

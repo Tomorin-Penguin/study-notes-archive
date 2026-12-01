@@ -14,3 +14,4 @@
 
 | 编号 | 日期 | 主题 | 核心知识点 | TeX | PDF |
 |---|---|---|---|---|---|
+| `BH-I-01` | 2026-12-01 | Schwarzschild 几何、局域观者与引力红移 | ['静止观者固有时 d\\tau_{\\text{stat}} = \\sqrt{f(r)}dt，悬停固有加速度 a_{\\text{prop}} = r_s/(2r^2\\... | [tex](tex/BH-I-01.tex) | [pdf](pdf/BH-I-01.pdf) |
