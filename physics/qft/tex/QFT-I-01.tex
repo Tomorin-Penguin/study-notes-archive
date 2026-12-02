@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.25}
+
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\newtheorem{example}{算例}[section]
+
+\theoremstyle{plain}
+\newtheorem{proposition}{命题}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{注记}[section]
+
+\title{\textbf{QFT-I-01｜传播子家族、微观因果性与欧氏路径积分}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-2em}
+
+\section{中心问题与基准约定}
+
+在自由实标量场论中，运动方程只有一个线性微分算符，但在散射振幅、经典外源响应、真空涨落以及有限温统计力学中，我们却会遇到一整族名字各异的两点函数：Wightman 函数 $G_>, G_<$、Feynman 传播子 $G_F$、推迟与超前格林函数 $G_R, G_A$ 以及泡利–约当（Pauli--Jordan）对易子 $\Delta$。为什么同一个自由场必须衍生出这么多不同的两点函数？它们在复频率平面上的极点绕行规则（$i\epsilon$ 处方）是如何与物理上的时间边界条件一一对应的？当我们通过 Wick 转动过渡到欧氏空间时，为什么原本五花八门的洛伦兹传播子又会坍缩成唯一的一个欧氏传播子 $G_E$？
+
+本讲的目标是把这组关系彻底算清，并为整个系列建立统一的符号与计算基准。在全文中，我们采用自然单位制 $\hbar = c = k_B = 1$，固定 $d$ 维闵可夫斯基时空度规为 Mostly-Plus 符号差：
+\begin{equation}
+\eta_{\mu\nu} = \mathrm{diag}(-1, +1, \dots, +1).
+\end{equation}
+四矢量内积记为 $k\cdot x = \eta_{\mu\nu}k^\mu x^\nu = -\omega t + \mathbf{k}\cdot\mathbf{x}$，其中 $k^\mu = (\omega, \mathbf{k})$，$x^\mu = (t, \mathbf{x})$。自由粒子的在壳条件为 $k^2 = -\omega^2 + \mathbf{k}^2 = -m^2$，单粒子在壳能量记作 $E_{\mathbf{k}} \equiv \sqrt{\mathbf{k}^2 + m^2} > 0$。傅里叶变换统一约定为
+\begin{equation}\label{eq:fourier-conv}
+\phi(x) = \int \frac{d^d k}{(2\pi)^d}\, e^{ik\cdot x}\tilde{\phi}(k), \qquad \tilde{\phi}(k) = \int d^d x\, e^{-ik\cdot x}\phi(x),
+\end{equation}
+在此约定下，正频平面波因子为 $e^{ik\cdot x} = e^{-i\omega t + i\mathbf{k}\cdot\mathbf{x}}$（$\omega > 0$）。自由实标量场的拉格朗日密度取为
+\begin{equation}\label{eq:free-lagrangian}
+\mathcal{L}_0 = -\frac{1}{2}(\partial_\mu \phi)(\partial^\mu \phi) - \frac{1}{2}m^2\phi^2 = \frac{1}{2}(\partial_t \phi)^2 - \frac{1}{2}(\nabla \phi)^2 - \frac{1}{2}m^2\phi^2.
+\end{equation}
+注意动能项前显式的负号 $-\frac{1}{2}\partial_\mu\phi\partial^\mu\phi$ 正是为了抵消 $\eta^{00} = -1$，从而保证时间导数平方项 $(\partial_t\phi)^2$ 为正。对作用量 $S_0[\phi] = \int d^d x\,\mathcal{L}_0$ 作变分（固定无穷远边界），分部积分后得到经典 Klein--Gordon 方程：
+\begin{equation}
+(\Box - m^2)\phi(x) = 0, \qquad \Box \equiv \eta^{\mu\nu}\partial_\mu\partial_\nu = -\partial_t^2 + \nabla^2.
+\end{equation}
+
+---
+
+\section{算符序、对易子与微观因果性}
+
+在探讨微分方程的格林函数之前，我们先从算符量子化的角度看清两点函数的微观构造。实标量场 $\phi(x) = \phi^\dagger(x)$ 按在壳平面波展开为
+\begin{equation}\label{eq:mode-exp}
+\phi(x) = \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\frac{1}{\sqrt{2E_{\mathbf{k}}}}\left( a_{\mathbf{k}} e^{-iE_{\mathbf{k}}t + i\mathbf{k}\cdot\mathbf{x}} + a_{\mathbf{k}}^\dagger e^{+iE_{\mathbf{k}}t - i\mathbf{k}\cdot\mathbf{x}} \right),
+\end{equation}
+其中湮灭与产生算符满足正则对易关系 $[a_{\mathbf{k}}, a_{\mathbf{p}}^\dagger] = (2\pi)^{d-1}\delta^{(d-1)}(\mathbf{k}-\mathbf{p})$，其余对易子为零；真空态 $|0\rangle$ 由 $a_{\mathbf{k}}|0\rangle = 0$ 及 $\langle 0|0\rangle = 1$ 定义。之所以会出现多种两点函数，最根本的原因在于**不同时空点上的场算符 $\phi(x)$ 与 $\phi(y)$ 一般不对易**：一旦把两个算符按不同顺序排列或组合，得到的就是物理含义截然不同的真空期望值。
+
+\subsection{Wightman 函数：齐次解与在壳谱}
+
+最基础的构造是不加任何阶跃函数、直接取固定算符顺序的真空期望值。利用平移不变性，我们把第二个点放在原点 $y=0$，定义正频与负频 Wightman 函数：
+\begin{equation}
+G_>(x) \equiv \langle 0|\phi(x)\phi(0)|0\rangle, \qquad G_<(x) \equiv \langle 0|\phi(0)\phi(x)|0\rangle = G_>(-x).
+\end{equation}
+将式 \eqref{eq:mode-exp} 代入 $G_>(x)$，由于 $a_{\mathbf{k}}|0\rangle = 0$ 且 $\langle 0|a_{\mathbf{k}}^\dagger = 0$，唯一非零的交叉项来自左侧的湮灭算符与右侧的产生算符：
+\begin{align}
+G_>(x) &= \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\int \frac{d^{d-1}p}{(2\pi)^{d-1}}\frac{1}{\sqrt{4E_{\mathbf{k}}E_{\mathbf{p}}}}\, e^{-iE_{\mathbf{k}}t + i\mathbf{k}\cdot\mathbf{x}} \langle 0|a_{\mathbf{k}} a_{\mathbf{p}}^\dagger|0\rangle \nonumber\\
+&= \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\frac{1}{2E_{\mathbf{k}}}\, e^{-iE_{\mathbf{k}}t + i\mathbf{k}\cdot\mathbf{x}}. \label{eq:G-greater-spatial}
+\end{align}
+为了写出协变的 $d$ 维动量积分形式，我们利用分布恒等式：对于 $\delta(f(\omega))$，有 $\delta(\omega^2 - E_{\mathbf{k}}^2) = \frac{1}{2E_{\mathbf{k}}}[\delta(\omega - E_{\mathbf{k}}) + \delta(\omega + E_{\mathbf{k}})]$。用阶跃函数 $\theta(\omega)$ 挑出正频分支 $\omega = +E_{\mathbf{k}}$，并注意到 $-k^2 - m^2 = \omega^2 - E_{\mathbf{k}}^2$ 以及 $\delta(-u) = \delta(u)$，即可将式 \eqref{eq:G-greater-spatial} 改写为
+\begin{equation}
+G_>(x) = \int \frac{d^d k}{(2\pi)^d}\, e^{ik\cdot x}\, 2\pi\,\theta(\omega)\delta(k^2 + m^2).
+\end{equation}
+对照傅里叶变换式 \eqref{eq:fourier-conv}，立得动量空间的 Wightman 函数：
+\begin{equation}\label{eq:G-greater-mom}
+G_>(k) = 2\pi\,\theta(\omega)\delta(k^2 + m^2), \qquad G_<(k) = 2\pi\,\theta(-\omega)\delta(k^2 + m^2).
+\end{equation}
+因为动量空间表达式正比于 $\delta(k^2 + m^2)$，所以 $(k^2 + m^2)G_\gtrless(k) = 0$。回到坐标空间，这意味着 **$G_>(x)$ 与 $G_<(x)$ 满足无源齐次 Klein--Gordon 方程** $(\Box - m^2)G_\gtrless(x) = 0$。它们严格并不是微分算符的格林函数（右端没有 $\delta^{(d)}(x)$ 源项），而是刻画真实在壳单粒子态在时空两点间传播的关联幅。
+
+此外，实标量场的对称（Keldysh / Hadamard）关联函数定义为反对易子的期望值。在零温真空下，按约定记为
+\begin{equation}
+G_K(x) \equiv -i\langle 0|\{\phi(x), \phi(0)\}|0\rangle = -i\big(G_>(x) + G_<(x)\big),
+\end{equation}
+其动量空间形式 $G_K(k) = -2\pi i\,\delta(k^2+m^2)$ 同时包含正负频两支在壳模，刻画系统的量子真空涨落（在有限温热平衡态 $\langle\cdots\rangle_\beta$ 下则同时包含热涨落）。
+
+\subsection{不等时对易子与微观因果性}
+
+物理学要求空间类（spacelike）分离的两点之间不能传递任何可观测信号。在量子场论中，测量一个局域可观测量 $\mathcal{O}_1(x)$ 是否会干扰另一个局域可观测量 $\mathcal{O}_2(y)$ 的统计分布，完全由两者的对易子 $[\mathcal{O}_1(x), \mathcal{O}_2(y)]$ 决定。因此，**微观因果性（microcausality）** 的精确数学表述是：当 $(x-y)^2 > 0$（Mostly-Plus 度规下的空间类分离）时，场算符对易子恒为零。
+
+我们来显式检验自由实标量场的不等时对易子 $\Delta(x) \equiv [\phi(x), \phi(0)]$。由于产生与湮灭算符的对易子本身是 $c$-数（单位算符的倍数），算符 $\Delta(x)$ 在任何态上的期望值都等于它在真空上的期望值：
+\begin{align}
+\Delta(x) &= G_>(x) - G_<(x) = \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\frac{1}{2E_{\mathbf{k}}}\left( e^{-iE_{\mathbf{k}}t + i\mathbf{k}\cdot\mathbf{x}} - e^{+iE_{\mathbf{k}}t - i\mathbf{k}\cdot\mathbf{x}} \right) \nonumber\\
+&= \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\frac{-i\sin(E_{\mathbf{k}}t)}{E_{\mathbf{k}}}\, e^{i\mathbf{k}\cdot\mathbf{x}}, \label{eq:commutator-explicit}
+\end{align}
+其中第二步对第二项作了积分变量代换 $\mathbf{k} \to -\mathbf{k}$，并利用了 $E_{-\mathbf{k}} = E_{\mathbf{k}}$。同样地，从式 \eqref{eq:G-greater-mom} 可读出 $\Delta(k) = 2\pi\,\mathrm{sgn}(\omega)\delta(k^2 + m^2)$。这表明积分测度 $\frac{d^d k}{(2\pi)^d} 2\pi\,\mathrm{sgn}(\omega)\delta(k^2 + m^2)$ 在正常时向洛伦兹变换（orthochronous Lorentz transformations，保持 $\mathrm{sgn}(\omega)$ 不变）下是严格不变的，故 $\Delta(x)$ 是一个洛伦兹标量函数。
+
+现在考察任意空间类分离点 $x^\mu$，满足 $x^2 = -t^2 + \mathbf{x}^2 > 0$。对于任何空间类四矢量，总存在一个正常时向的洛伦兹 boost，将其变换到等时超平面 $t' = 0$ 上，即 $x'^\mu = (0, \mathbf{x}')$。利用洛伦兹不变性 $\Delta(x) = \Delta(x')$，并将 $t'=0$ 代入式 \eqref{eq:commutator-explicit}，由于 $\sin(0) = 0$，我们立即得到
+\begin{equation}\label{eq:microcausality}
+[\phi(x), \phi(0)] = 0 \qquad (\text{当 } x^2 = -t^2 + \mathbf{x}^2 > 0).
+\end{equation}
+但务必注意这一结论与单圈或单粒子直觉的微妙差异：虽然对易子 $\Delta(x) = G_>(x) - G_<(x)$ 在光锥外严格为零，**单个 Wightman 函数 $G_>(x)$ 在空间类区域 $x^2 > 0$ 却绝不为零**！实际上，在 $t=0, |\mathbf{x}| = r > 0$ 处，$G_>(0,\mathbf{x}) = \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\frac{e^{i\mathbf{k}\cdot\mathbf{x}}}{2\sqrt{\mathbf{k}^2+m^2}}$ 在大距离 $mr \gg 1$ 下按指数 $e^{-mr}$ 衰减（由修正 Bessel 函数给出）。这反映的是闵可夫斯基真空 $|0\rangle$ 本身在空间不同区域之间存在內禀的量子纠缠（场幅涨落的等时关联非零）；而微观因果性之所以不被破坏，是因为在空间类分离下正反两个传播顺序的振幅 $G_>(x)$ 与 $G_<(x)$ 精确相等、在对易子中完全相消，任何局域幺正操作都无法利用真空纠缠超光速传递信息。
+
+顺便记下 $\Delta(x)$ 在 $t=0$ 处的初值性质，这是下一节验证格林函数源项的钥匙：由式 \eqref{eq:commutator-explicit} 直接求时间导数再令 $t=0$，得
+\begin{equation}\label{eq:commutator-ic}
+\Delta(0, \mathbf{x}) = 0, \qquad \left.\partial_t \Delta(t, \mathbf{x})\right|_{t=0} = -i\int \frac{d^{d-1}k}{(2\pi)^{d-1}}\, e^{i\mathbf{k}\cdot\mathbf{x}} = -i\delta^{(d-1)}(\mathbf{x}),
+\end{equation}
+后者正是等时正则对易关系 $[\phi(0,\mathbf{x}), \dot{\phi}(0,\mathbf{0})] = i\delta^{(d-1)}(\mathbf{x})$（注意 $\partial_t\Delta(t,\mathbf{x})|_{t=0} = [\dot{\phi}(0,\mathbf{x}), \phi(0,\mathbf{0})] = -i\delta^{(d-1)}(\mathbf{x})$）。
+
+---
+
+\section{非齐次格林函数与复频率平面围道}
+
+有了齐次解 $G_\gtrless(x)$，为什么还会出现满足非齐次方程（右端带 $\delta^{(d)}(x)$）的传播子？答案来自**阶跃函数 $\theta(\pm t)$ 对时间的截断**。无论是按时间先后排列算符（Feynman 时间序），还是规定响应只能出现在外源扰动之后（推迟因果响应），我们都在齐次解前面乘上了不连续的阶跃函数 $\theta(t)$。当二阶时间导数 $-\partial_t^2$ 作用在 $\theta(t)$ 上时，$\theta'(t) = \delta(t)$ 就会在 $t=0$ 处吐出一个局域的狄拉克 $\delta$ 源项。
+
+\subsection{坐标空间源项核验：推迟、超前与 Feynman 传播子}
+
+我们按统一约定定义推迟（retarded）格林函数 $G_R(x)$、超前（advanced）格林函数 $G_A(x)$ 与 Feynman 时间序传播子 $G_F(x)$：
+\begin{align}
+G_R(x) &\equiv -i\theta(t)\langle 0|[\phi(x), \phi(0)]|0\rangle = -i\theta(t)\Delta(x), \label{eq:GR-def}\\
+G_A(x) &\equiv +i\theta(-t)\langle 0|[\phi(x), \phi(0)]|0\rangle = +i\theta(-t)\Delta(x), \label{eq:GA-def}\\
+G_F(x) &\equiv \langle 0|T\,\phi(x)\phi(0)|0\rangle \equiv \theta(t)G_>(x) + \theta(-t)G_<(x). \label{eq:GF-def}
+\end{align}
+首先核对 $G_R(x)$ 满足的微分方程。计算一阶与二阶时间导数，逐步利用莱布尼茨法则以及初值条件 \eqref{eq:commutator-ic} 中的 $\Delta(0,\mathbf{x}) = 0$：
+\begin{equation}
+\partial_t G_R(x) = -i\delta(t)\underbrace{\Delta(0,\mathbf{x})}_{=\,0} - i\theta(t)\partial_t\Delta(x) = -i\theta(t)\partial_t\Delta(x).
+\end{equation}
+继续求一次时间导数：
+\begin{align}
+\partial_t^2 G_R(x) &= -i\delta(t)\left.\partial_t\Delta(t,\mathbf{x})\right|_{t=0} - i\theta(t)\partial_t^2\Delta(x) \nonumber\\
+&= -i\delta(t)\big(-i\delta^{(d-1)}(\mathbf{x})\big) - i\theta(t)\partial_t^2\Delta(x) = -\delta^{(d)}(x) - i\theta(t)\partial_t^2\Delta(x),
+\end{align}
+其中 $(-i)(-i) = i^2 = -1$，且 $\delta(t)\delta^{(d-1)}(\mathbf{x}) = \delta^{(d)}(x)$。将此结果代入 Klein--Gordon 算符 $\Box - m^2 = -\partial_t^2 + \nabla^2 - m^2$，并利用 $(\Box - m^2)\Delta(x) = 0$：
+\begin{equation}\label{eq:GR-pde}
+(-\partial_t^2 + \nabla^2 - m^2)G_R(x) = +\delta^{(d)}(x) - i\theta(t)(\Box - m^2)\Delta(x) = \delta^{(d)}(x).
+\end{equation}
+完全相同的代数（注意 $\frac{d}{dt}\theta(-t) = -\delta(t)$ 恰好抵消 $G_A$ 定义中的 $+i$ 符号）给出 $(-\partial_t^2 + \nabla^2 - m^2)G_A(x) = \delta^{(d)}(x)$。由于 $\Delta(x)$ 在光锥外（$x^2 > 0$）恒为零，乘上 $\theta(t)$ 后，**$G_R(x)$ 严格只在未来光锥内部及光锥面上（$t \ge |\mathbf{x}|$）非零**。这就是为什么在线性响应理论中，经典外源 $J(y)$ 激发的场响应 $\delta\langle\phi(x)\rangle = \int d^d y\,G_R(x-y)J(y)$ 严格由 $G_R$ 控制——只有过去光锥内的源才能影响现在的测量值。
+
+接下来用同样的步骤核对 Feynman 传播子 $G_F(x)$ 的微分方程，看清它右端多出来的 $-i$ 因子从何而来。对式 \eqref{eq:GF-def} 求一阶时间导数：
+\begin{equation}
+\partial_t G_F(x) = \delta(t)\big(G_>(0,\mathbf{x}) - G_<(0,\mathbf{x})\big) + \theta(t)\partial_t G_>(x) + \theta(-t)\partial_t G_<(x).
+\end{equation}
+第一项括号内正是等时对易子 $\Delta(0,\mathbf{x}) = 0$，故第一项消失。再求一次时间导数：
+\begin{align}
+\partial_t^2 G_F(x) &= \delta(t)\left.\partial_t\big(G_>(t,\mathbf{x}) - G_<(t,\mathbf{x})\big)\right|_{t=0} + \theta(t)\partial_t^2 G_>(x) + \theta(-t)\partial_t^2 G_<(x) \nonumber\\
+&= \delta(t)\left.\partial_t\Delta(t,\mathbf{x})\right|_{t=0} + \theta(t)\partial_t^2 G_>(x) + \theta(-t)\partial_t^2 G_<(x) \nonumber\\
+&= -i\delta^{(d)}(x) + \theta(t)\partial_t^2 G_>(x) + \theta(-t)\partial_t^2 G_<(x).
+\end{align}
+结合 $(\Box - m^2)G_\gtrless(x) = 0$，我们得到 Mostly-Plus 约定下 $G_F(x)$ 的基本格林函数方程：
+\begin{equation}\label{eq:GF-pde}
+(-\partial_t^2 + \nabla^2 - m^2)G_F(x) = +i\delta^{(d)}(x), \qquad \text{即} \qquad (\Box - m^2)G_F(x) = i\delta^{(d)}(x).
+\end{equation}
+
+\subsection{复 $\omega$ 平面的极点、$i\epsilon$ 处方与围道积分完整核验}
+
+现在把方程 \eqref{eq:GR-pde} 与 \eqref{eq:GF-pde} 转到动量空间。将微分算符作用在傅里叶展开 $G(x) = \int \frac{d^d k}{(2\pi)^d} e^{ik\cdot x} G(k)$ 上，每次求导 $\partial_\mu \to ik_\mu$，因此
+\begin{equation}
+\Box - m^2 \longrightarrow \eta^{\mu\nu}(ik_\mu)(ik_\nu) - m^2 = -k^2 - m^2 = \omega^2 - \mathbf{k}^2 - m^2 = \omega^2 - E_{\mathbf{k}}^2.
+\end{equation}
+代数地看，由 $(-k^2 - m^2)G_R(k) = 1$ 与 $(-k^2 - m^2)G_F(k) = i$，似乎可以直接除过去得到 $\frac{-1}{k^2+m^2}$ 与 $\frac{-i}{k^2+m^2}$。然而当积分遍及整个实频率轴 $\omega \in (-\infty, +\infty)$ 时，分母 $\omega^2 - E_{\mathbf{k}}^2 = (\omega - E_{\mathbf{k}})(\omega + E_{\mathbf{k}})$ 在实轴上存在两个单极点 $\omega = \pm E_{\mathbf{k}}$，被积函数在实轴上奇异，积分本身并未良定！消除这一奇异性的无限小正则化（$i\epsilon$ 处方，默会取 $\epsilon \to 0^+$ 极限），恰恰是在动量空间编码坐标空间的时间边界条件。
+
+下面给出本讲的核心命题，并用留数定理一步不跳地完成双向核验。
+
+\begin{proposition}[自由标量传播子的动量空间表示]\label{prop:propagators-mom}
+在 Mostly-Plus 度规与式 \eqref{eq:fourier-conv} 的傅里叶约定下，Feynman 传播子与推迟、超前格林函数的动量空间表达式分别为：
+\begin{align}
+G_F(\omega, \mathbf{k}) &= \frac{-i}{k^2 + m^2 - i\epsilon} = \frac{+i}{\omega^2 - E_{\mathbf{k}}^2 + i\epsilon}, \label{eq:GF-mom}\\
+G_R(\omega, \mathbf{k}) &= \frac{1}{(\omega + i\epsilon)^2 - E_{\mathbf{k}}^2} = \frac{-1}{k^2 + m^2 - i\,\mathrm{sgn}(\omega)\epsilon}, \label{eq:GR-mom}\\
+G_A(\omega, \mathbf{k}) &= \frac{1}{(\omega - i\epsilon)^2 - E_{\mathbf{k}}^2} = \frac{-1}{k^2 + m^2 + i\,\mathrm{sgn}(\omega)\epsilon}, \label{eq:GA-mom}
+\end{align}
+其中 $\epsilon \to 0^+$ 在完成 $\omega$ 积分后取极限。
+\end{proposition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % --- Left Panel: Feynman Propagator ---
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries] at (0, 2.7) {(a) Feynman 传播子 $G_F(\omega,\mathbf{k})$};
+    % Axes
+    \draw[->, gray!80, thin] (-3.1, 0) -- (3.1, 0) node[right, black] {$\mathrm{Re}\,\omega$};
+    \draw[->, gray!80, thin] (0, -2.3) -- (0, 2.3) node[above, black] {$\mathrm{Im}\,\omega$};
+    % Poles
+    \filldraw[red!80!black] (-1.6, 0.45) circle (2pt) node[above=3pt, font=\small] {$-E_{\mathbf{k}}+i\epsilon$};
+    \filldraw[red!80!black] (1.6, -0.45) circle (2pt) node[below=3pt, font=\small] {$+E_{\mathbf{k}}-i\epsilon$};
+    % Real axis contour
+    \draw[thick, blue!75!black, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{>}}}] (-2.7, 0) -- (2.7, 0);
+    % Lower semicircle (t > 0)
+    \draw[thick, blue!75!black, dashed, postaction={decorate}, decoration={markings, mark=at position 0.52 with {\arrow{>}}}] (2.7, 0) arc (0:-180:2.7 and 1.9);
+    \node[blue!75!black, font=\small] at (1.8, -1.85) {$t>0$（顺时针）};
+    % Upper semicircle (t < 0)
+    \draw[thick, teal!75!black, dotted, postaction={decorate}, decoration={markings, mark=at position 0.52 with {\arrow{>}}}] (2.7, 0) arc (0:180:2.7 and 1.9);
+    \node[teal!75!black, font=\small] at (-1.8, 1.85) {$t<0$（逆时针）};
+  \end{scope}
+
+  % --- Right Panel: Retarded Green's Function ---
+  \begin{scope}[xshift=7.6cm]
+    \node[font=\bfseries] at (0, 2.7) {(b) 推迟格林函数 $G_R(\omega,\mathbf{k})$};
+    % Axes
+    \draw[->, gray!80, thin] (-3.1, 0) -- (3.1, 0) node[right, black] {$\mathrm{Re}\,\omega$};
+    \draw[->, gray!80, thin] (0, -2.3) -- (0, 2.3) node[above, black] {$\mathrm{Im}\,\omega$};
+    % Poles (both in lower half plane)
+    \filldraw[red!80!black] (-1.6, -0.45) circle (2pt) node[below=3pt, font=\small] {$-E_{\mathbf{k}}-i\epsilon$};
+    \filldraw[red!80!black] (1.6, -0.45) circle (2pt) node[below=3pt, font=\small] {$+E_{\mathbf{k}}-i\epsilon$};
+    % Real axis contour
+    \draw[thick, blue!75!black, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{>}}}] (-2.7, 0) -- (2.7, 0);
+    % Lower semicircle (t > 0)
+    \draw[thick, blue!75!black, dashed, postaction={decorate}, decoration={markings, mark=at position 0.52 with {\arrow{>}}}] (2.7, 0) arc (0:-180:2.7 and 1.9);
+    \node[blue!75!black, font=\small] at (0, -2.1) {$t>0$ 顺时针包住双极点};
+    % Upper semicircle (t < 0)
+    \draw[thick, teal!75!black, dotted, postaction={decorate}, decoration={markings, mark=at position 0.52 with {\arrow{>}}}] (2.7, 0) arc (0:180:2.7 and 1.9);
+    \node[teal!75!black, font=\small] at (0, 2.1) {$t<0$ 上半平面无极点（结果为 $0$）};
+  \end{scope}
+\end{tikzpicture}
+\caption{复频率 $\omega$ 平面上的单极点分布与 Jordan 引理闭合围道。(a) $G_F$ 的两个极点分居上下半平面，$t>0$ 挑出正频，$t<0$ 挑出负频；(b) $G_R$ 的两个极点均位于下半平面（$\mathrm{Im}\,\omega < 0$），保证上半平面解析从而在 $t<0$ 时严格为零。}
+\label{fig:contours}
+\end{figure}
+
+\begin{proof}
+我们要验证对式 \eqref{eq:GF-mom}--\eqref{eq:GA-mom} 做逆傅里叶变换
+\begin{equation}\label{eq:inv-fourier-general}
+G(t, \mathbf{x}) = \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\, e^{i\mathbf{k}\cdot\mathbf{x}} \int_{-\infty}^{+\infty} \frac{d\omega}{2\pi}\, e^{-i\omega t} G(\omega, \mathbf{k})
+\end{equation}
+恰好还原坐标空间的定义式 \eqref{eq:GR-def}--\eqref{eq:GF-def}。
+
+先看无穷远大圆弧上的指数因子行为。将复频率写为 $\omega = \omega_R + i\omega_I$（$\omega_R, \omega_I \in \mathbb{R}$），相位因子的模为
+\begin{equation}
+\left|e^{-i\omega t}\right| = \left|e^{-i(\omega_R + i\omega_I)t}\right| = e^{+\omega_I t}.
+\end{equation}
+根据 Jordan 引理（且被积函数在 $|\omega|\to\infty$ 时按 $|\omega|^{-2}$ 衰减）：
+\begin{itemize}
+\item 当 $t > 0$ 时，要使 $e^{\omega_I t} \to 0$，必须要求 $\omega_I < 0$，因此实轴积分路径必须在**下半平面**（$\mathrm{Im}\,\omega < 0$）添加大圆弧闭合，围道方向为**顺时针**（负向），留数定理贡献因子 $-2\pi i \sum_{\text{下半平面}} \mathrm{Res}$；
+\item 当 $t < 0$ 时，要使 $e^{\omega_I t} \to 0$，必须要求 $\omega_I > 0$，因此必须在**上半平面**（$\mathrm{Im}\,\omega > 0$）添加大圆弧闭合，围道方向为**逆时针**（正向），留数定理贡献因子 $+2\pi i \sum_{\text{上半平面}} \mathrm{Res}$。
+\end{itemize}
+
+\noindent\textbf{第一步：核验 Feynman 传播子 $G_F$。}
+在式 \eqref{eq:GF-mom} 中，首先核对两个等号之间的代数恒等：因为 $k^2 + m^2 - i\epsilon = -\omega^2 + \mathbf{k}^2 + m^2 - i\epsilon = -(\omega^2 - E_{\mathbf{k}}^2 + i\epsilon)$，分子分母同乘 $-1$ 立得 $\frac{-i}{k^2+m^2-i\epsilon} = \frac{+i}{\omega^2 - E_{\mathbf{k}}^2 + i\epsilon}$。这里要留心：与采用 $(+,-,-,-)$ 度规的教材（那里 $k^2 - m^2 + i\epsilon = \omega^2 - E_{\mathbf{k}}^2 + i\epsilon$，故写为 $\frac{+i}{k^2-m^2+i\epsilon}$）相比，用频率显式写出的 $\frac{+i}{\omega^2 - E_{\mathbf{k}}^2 + i\epsilon}$ 在两种度规下**完全相同**，差异仅仅来自四动量平方 $k^2$ 本身的符号定义。
+
+现在找分母 $\omega^2 - E_{\mathbf{k}}^2 + i\epsilon = 0$ 的根。利用 $\epsilon \to 0^+$ 的一阶泰勒展开（重新标度无穷小正数 $\frac{\epsilon}{2E_{\mathbf{k}}} \to \epsilon$ 不改变极限）：
+\begin{equation}
+\omega_\pm = \pm\sqrt{E_{\mathbf{k}}^2 - i\epsilon} = \pm E_{\mathbf{k}}\left(1 - \frac{i\epsilon}{2E_{\mathbf{k}}^2} + \mathcal{O}(\epsilon^2)\right) \longrightarrow \pm(E_{\mathbf{k}} - i\epsilon).
+\end{equation}
+于是两个单极点分别为（见图 \ref{fig:contours}(a)）：
+\begin{equation}
+\omega_+ = +E_{\mathbf{k}} - i\epsilon \quad (\text{位于下半平面}), \qquad \omega_- = -E_{\mathbf{k}} + i\epsilon \quad (\text{位于上半平面}),
+\end{equation}
+被积函数因式分解为
+\begin{equation}
+I_F(t, \mathbf{k}) \equiv \int_{-\infty}^{+\infty}\frac{d\omega}{2\pi}\, \frac{i\, e^{-i\omega t}}{(\omega - \omega_+)(\omega - \omega_-)}.
+\end{equation}
+分情况计算：
+\begin{enumerate}
+\item 当 $t > 0$ 时，顺时针闭合下半平面，仅圈住单极点 $\omega_+ = E_{\mathbf{k}} - i\epsilon$：
+\begin{align}
+I_F(t>0, \mathbf{k}) &= (-2\pi i)\cdot \operatorname*{Res}_{\omega = \omega_+} \left[ \frac{1}{2\pi}\frac{i\,e^{-i\omega t}}{(\omega - \omega_+)(\omega - \omega_-)} \right] \nonumber\\
+&= (-2\pi i)\cdot \frac{1}{2\pi}\frac{i\, e^{-i(E_{\mathbf{k}}-i\epsilon)t}}{(E_{\mathbf{k}}-i\epsilon) - (-E_{\mathbf{k}}+i\epsilon)} \xrightarrow{\epsilon \to 0^+} \frac{(-i)(i)\,e^{-iE_{\mathbf{k}}t}}{2E_{\mathbf{k}}} = \frac{e^{-iE_{\mathbf{k}}t}}{2E_{\mathbf{k}}},
+\end{align}
+其中 $(-i)(i) = +1$。再对空间动量 $\mathbf{k}$ 积分，对照式 \eqref{eq:G-greater-spatial}，得到 $G_F(t>0, \mathbf{x}) = G_>(x)$。
+\item 当 $t < 0$ 时，逆时针闭合上半平面，仅圈住单极点 $\omega_- = -E_{\mathbf{k}} + i\epsilon$：
+\begin{align}
+I_F(t<0, \mathbf{k}) &= (+2\pi i)\cdot \operatorname*{Res}_{\omega = \omega_-} \left[ \frac{1}{2\pi}\frac{i\,e^{-i\omega t}}{(\omega - \omega_+)(\omega - \omega_-)} \right] \nonumber\\
+&= (+2\pi i)\cdot \frac{1}{2\pi}\frac{i\, e^{-i(-E_{\mathbf{k}}+i\epsilon)t}}{(-E_{\mathbf{k}}+i\epsilon) - (E_{\mathbf{k}}-i\epsilon)} \xrightarrow{\epsilon \to 0^+} \frac{(+i)(i)\,e^{+iE_{\mathbf{k}}t}}{-2E_{\mathbf{k}}} = \frac{e^{+iE_{\mathbf{k}}t}}{2E_{\mathbf{k}}},
+\end{align}
+其中分子 $(+i)(i) = -1$ 与分母的 $-2E_{\mathbf{k}}$ 负负得正！再对 $\mathbf{k}$ 积分（并作哑指标变换 $\mathbf{k}\to -\mathbf{k}$），恰好给出 $G_F(t<0, \mathbf{x}) = G_>(-x) = G_<(x)$。
+\end{enumerate}
+综合 $t>0$ 与 $t<0$，即证得 $G_F(x) = \theta(t)G_>(x) + \theta(-t)G_<(x)$。这清晰地展现了 Feynman 传播子的物理图像：正能量模（$\omega_+ \approx +E_{\mathbf{k}}$）向未来（$t>0$）传播，负能量极点（$\omega_- \approx -E_{\mathbf{k}}$）向过去（$t<0$）传播（等价于反粒子或产生过程向未来传播）。
+
+\medskip
+\noindent\textbf{第二步：核验推迟格林函数 $G_R$ 与超前格林函数 $G_A$。}
+考察式 \eqref{eq:GR-mom} 中 $G_R(\omega,\mathbf{k}) = \frac{1}{(\omega + i\epsilon)^2 - E_{\mathbf{k}}^2}$。先核对第二个等号：展开 $(\omega+i\epsilon)^2 - E_{\mathbf{k}}^2 = \omega^2 - E_{\mathbf{k}}^2 + 2i\omega\epsilon - \epsilon^2$；忽略 $\mathcal{O}(\epsilon^2)$ 并把正数 $2|\omega|\epsilon$ 重新吸收为正无穷小 $\epsilon$（注意在实极点 $\omega = \pm E_{\mathbf{k}} \neq 0$ 附近 $\mathrm{sgn}(\omega) = \pm 1$ 良定），分母即为 $\omega^2 - E_{\mathbf{k}}^2 + i\,\mathrm{sgn}(\omega)\epsilon = -(k^2 + m^2 - i\,\mathrm{sgn}(\omega)\epsilon)$。同时利用 Sokhotski--Plemelj 公式 $\frac{1}{X + i0^+} = \mathcal{P}\frac{1}{X} - i\pi\delta(X)$，可以立刻核验实频轴上的虚部符号：当 $\omega > 0$ 时，
+\begin{equation}\label{eq:ImGR-sign}
+\mathrm{Im}\,G_R(\omega, \mathbf{k}) = \mathrm{Im}\left(\frac{1}{\omega^2 - E_{\mathbf{k}}^2 + i\epsilon}\right) = -\pi\delta(\omega^2 - E_{\mathbf{k}}^2) < 0 \qquad (\omega > 0,\text{ 在支集上}).
+\end{equation}
+这一负号是后续学习谱表示与涨落–耗散定理（无源介质能量耗散为正）的关键锚点。
+
+现在看频率积分
+\begin{equation}
+I_R(t, \mathbf{k}) \equiv \int_{-\infty}^{+\infty}\frac{d\omega}{2\pi}\, \frac{e^{-i\omega t}}{(\omega + i\epsilon - E_{\mathbf{k}})(\omega + i\epsilon + E_{\mathbf{k}})}.
+\end{equation}
+被积函数的两个单极点为
+\begin{equation}
+\omega_1 = +E_{\mathbf{k}} - i\epsilon, \qquad \omega_2 = -E_{\mathbf{k}} - i\epsilon.
+\end{equation}
+如图 \ref{fig:contours}(b) 所示，**两个极点全都位于下半平面**！由此直接看出复平面的解析性与因果性的一一对应：**$G_R(\omega, \mathbf{k})$ 在整个上半复频率平面（$\mathrm{Im}\,\omega > 0$）解析无奇点**。
+\begin{enumerate}
+\item 当 $t < 0$ 时，我们在上半平面逆时针闭合围道；由于上半平面内没有任何极点，柯西积分定理直接给出
+\begin{equation}
+I_R(t < 0, \mathbf{k}) = 0 \implies G_R(t < 0, \mathbf{x}) = 0.
+\end{equation}
+\item 当 $t > 0$ 时，我们在下半平面顺时针闭合围道，同时包住 $\omega_1$ 与 $\omega_2$ 两个单极点：
+\begin{align}
+I_R(t > 0, \mathbf{k}) &= (-2\pi i)\left\{ \operatorname*{Res}_{\omega = \omega_1} + \operatorname*{Res}_{\omega = \omega_2} \right\} \left[ \frac{1}{2\pi}\frac{e^{-i\omega t}}{(\omega - \omega_1)(\omega - \omega_2)} \right] \nonumber\\
+&= (-i)\left[ \frac{e^{-i(E_{\mathbf{k}}-i\epsilon)t}}{(E_{\mathbf{k}}-i\epsilon) - (-E_{\mathbf{k}}-i\epsilon)} + \frac{e^{-i(-E_{\mathbf{k}}-i\epsilon)t}}{(-E_{\mathbf{k}}-i\epsilon) - (E_{\mathbf{k}}-i\epsilon)} \right] \nonumber\\
+&\xrightarrow{\epsilon \to 0^+} (-i)\left[ \frac{e^{-iE_{\mathbf{k}}t}}{2E_{\mathbf{k}}} - \frac{e^{+iE_{\mathbf{k}}t}}{2E_{\mathbf{k}}} \right] = (-i)\frac{-2i\sin(E_{\mathbf{k}}t)}{2E_{\mathbf{k}}} = -\frac{\sin(E_{\mathbf{k}}t)}{E_{\mathbf{k}}},
+\end{align}
+其中最后一步 $(-i)(-2i) = 2i^2 = -2$。再对空间动量 $\mathbf{k}$ 积分，并与对易子的显式表达式 \eqref{eq:commutator-explicit} 比对（式 \eqref{eq:commutator-explicit} 被积函数为 $\frac{-i\sin(E_{\mathbf{k}}t)}{E_{\mathbf{k}}}$，再乘上定义式 \eqref{eq:GR-def} 前面的 $-i$ 因子恰好是 $(-i)(-i) = -1$），完全吻合：
+\begin{equation}
+G_R(t, \mathbf{x}) = -\theta(t)\int \frac{d^{d-1}k}{(2\pi)^{d-1}}\frac{\sin(E_{\mathbf{k}}t)}{E_{\mathbf{k}}}\, e^{i\mathbf{k}\cdot\mathbf{x}} = -i\theta(t)\Delta(x).
+\end{equation}
+\end{enumerate}
+同理，$G_A(\omega, \mathbf{k}) = \frac{1}{(\omega - i\epsilon)^2 - E_{\mathbf{k}}^2}$ 的两个极点 $\pm E_{\mathbf{k}} + i\epsilon$ 均位于上半平面，下半平面解析保证了 $t > 0$ 时 $G_A = 0$，而在 $t < 0$ 时还原 $+i\theta(-t)\Delta(x)$。
+\end{proof}
+
+为方便后续各讲查阅，我们将自由实标量场传播子家族的核心性质汇总于表 \ref{tab:propagator-family}。
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{名称与记号} & \textbf{算符定义（真空态）} & \textbf{满足的偏微分方程} & \textbf{动量空间表达式} & \textbf{复 $\omega$ 极点位置} \\ \midrule
+正频 Wightman $G_>$ & $\langle 0|\phi(x)\phi(0)|0\rangle$ & $(\Box - m^2)G_> = 0$ & $2\pi\theta(\omega)\delta(k^2+m^2)$ & 无极点（在壳分布） \\
+对易子 $\Delta$ & $\langle 0|[\phi(x),\phi(0)]|0\rangle$ & $(\Box - m^2)\Delta = 0$ & $2\pi\,\mathrm{sgn}(\omega)\delta(k^2+m^2)$ & 无极点（光锥外为 $0$） \\
+对称关联 $G_K$ & $-i\langle 0|\{\phi(x),\phi(0)\}|0\rangle$ & $(\Box - m^2)G_K = 0$ & $-2\pi i\,\delta(k^2+m^2)$ & 无极点（涨落谱） \\
+Feynman 传播子 $G_F$ & $\langle 0|T\phi(x)\phi(0)|0\rangle$ & $(\Box - m^2)G_F = i\delta^{(d)}(x)$ & $\dfrac{-i}{k^2+m^2-i\epsilon}$ & $+E_{\mathbf{k}}-i\epsilon,\; -E_{\mathbf{k}}+i\epsilon$ \\
+推迟格林函数 $G_R$ & $-i\theta(t)\Delta(x)$ & $(\Box - m^2)G_R = \delta^{(d)}(x)$ & $\dfrac{1}{(\omega+i\epsilon)^2 - E_{\mathbf{k}}^2}$ & $\pm E_{\mathbf{k}} - i\epsilon$（全在下半面） \\
+超前格林函数 $G_A$ & $+i\theta(-t)\Delta(x)$ & $(\Box - m^2)G_A = \delta^{(d)}(x)$ & $\dfrac{1}{(\omega-i\epsilon)^2 - E_{\mathbf{k}}^2}$ & $\pm E_{\mathbf{k}} + i\epsilon$（全在上半面） \\ \bottomrule
+\end{tabular}
+\caption{Mostly-Plus 度规下自由实标量场的两点函数总表（$\Box = -\partial_t^2 + \nabla^2$，$E_{\mathbf{k}} = \sqrt{\mathbf{k}^2+m^2}$）。}
+\label{tab:propagator-family}
+\end{table}
+
+---
+
+\section{Wick 转动、欧氏路径积分与唯一欧氏传播子}
+
+在洛伦兹时空中，路径积分生成泛函写为
+\begin{equation}\label{eq:ZJ-Lorentz}
+Z[J] = \int \mathcal{D}\phi\, \exp\left( iS_0[\phi] + i\int d^d x\, J(x)\phi(x) \right),
+\end{equation}
+被积泛函的模恒为 $1$，在场构型空间中剧烈振荡。数学上，要使这个无穷维高斯积分绝对收敛，需要在作用量中引入微小的阻尼项，把质量平方替换为 $m^2 - i\epsilon$：这样在展开 $iS_0 = i\int \frac{1}{2}\phi(\Box - m^2 + i\epsilon)\phi$ 时，$i(+i\epsilon)\phi^2 = -\epsilon\phi^2$ 恰好提供了实部为负的高斯压低因子 $\exp(-\frac{1}{2}\epsilon\int d^d x\,\phi^2)$！这立刻解释了为什么洛伦兹路径积分算出的两点函数**自动而且只能是 Feynman 时间序传播子 $G_F$**，因为路径积分收敛所需的阻尼项 $-\epsilon\phi^2$ 正是分母中的 $m^2 - i\epsilon$。
+
+比无穷小阻尼更彻底的做法，是将时间坐标做解析延拓——即 **Wick 转动（Wick rotation）**，过渡到正定度规的欧氏空间 $\mathbb{R}^d$。
+
+\subsection{从洛伦兹作用量到欧氏高斯泛函积分}
+
+我们引入实值的欧氏时间（虚时间）$\tau \in \mathbb{R}$，规定时间坐标与微元的解析延拓方向为
+\begin{equation}\label{eq:wick-coord}
+\tau = it \iff t = -i\tau, \qquad dt = -i\,d\tau, \qquad \partial_t = \frac{d\tau}{dt}\partial_\tau = i\partial_\tau.
+\end{equation}
+为什么必须选 $t = -i\tau$ 而不是 $+i\tau$？我们有两个彼此自洽的独立理由：
+\begin{enumerate}
+\item \textbf{算符演化算子的有界性}：量子力学的时间演化算子为 $e^{-iHt}$。代入 $t = -i\tau$ 后，它变成 $e^{-iH(-i\tau)} = e^{-\tau H}$。由于哈密顿量 $H \ge 0$ 有下界，当 $\tau \to +\infty$ 时，$e^{-\tau H}$ 将所有激发态指数压低，精确投影到基态 $|0\rangle$；若反过来取 $t = +i\tau$，算子 $e^{+\tau H}$ 会在高能态上发散。
+\item \textbf{复频率平面无极点扫过}：要保持傅里叶相位不发散，令 $-\omega t = -\omega(-i\tau) = i\omega\tau \equiv -ik_d \tau$（或记欧氏频率 $k_{E,0} \equiv k_d$），这对应于动量空间的转动 $\omega = -ik_E^0$（即 $k_E^0 = i\omega$）。在复 $\omega$ 平面上，将实轴 $(\omega \in \mathbb{R})$ 逆时针旋转 $90^\circ$ 到虚轴（$\omega = -ik_E^0$，当 $k_E^0 > 0$ 时位于下半负虚轴，当 $k_E^0 < 0$ 时位于上半正虚轴）：对照图 \ref{fig:contours}(a) 可以一眼看出，**逆时针转过第一、第三象限时，积分路径完全避开了位于第二、第四象限的 Feynman 极点 $\mp(E_{\mathbf{k}} - i\epsilon)$**！
+\end{enumerate}
+
+现在一步步核对洛伦兹指数 $iS_0[\phi]$ 在式 \eqref{eq:wick-coord} 下的代数变形。记欧氏坐标 $x_E = (\tau, \mathbf{x})$，体积元 $d^d x = dt\,d^{d-1}x = -i\,d\tau\,d^{d-1}x \equiv -i\,d^d x_E$；时间导数平方 $(\partial_t\phi)^2 = (i\partial_\tau\phi)^2 = -(\partial_\tau\phi)^2$。代入自由作用量（若含相互作用势 $V(\phi)$ 一并写出）：
+\begin{align}
+iS[\phi] &= i\int (-i\,d^d x_E)\left[ \frac{1}{2}\big(-(\partial_\tau\phi)^2\big) - \frac{1}{2}(\nabla\phi)^2 - \frac{1}{2}m^2\phi^2 - V(\phi) \right] \nonumber\\
+&= (+1)\int d^d x_E \left[ -\frac{1}{2}(\partial_\tau\phi)^2 - \frac{1}{2}(\nabla\phi)^2 - \frac{1}{2}m^2\phi^2 - V(\phi) \right] \equiv -S_E[\phi],
+\end{align}
+其中 $i(-i) = +1$，提取整体负号后定义了正定的**欧氏作用量**：
+\begin{equation}\label{eq:SE-def}
+S_E[\phi] = \int d^d x_E \left[ \frac{1}{2}(\partial_\mu \phi)^2 + \frac{1}{2}m^2\phi^2 + V(\phi) \right], \qquad (\partial_\mu\phi)^2 \equiv (\partial_\tau\phi)^2 + (\nabla\phi)^2 \ge 0.
+\end{equation}
+剧烈振荡的相位权重 $e^{iS[\phi]}$ 就这样严丝合缝地变成了实正的玻尔兹曼型统计权重 $e^{-S_E[\phi]}$。
+
+对于自由场（$V=0$），引入欧氏外源 $J_E(x_E)$，欧氏生成泛函定义为
+\begin{equation}
+Z_E[J_E] \equiv \int \mathcal{D}\phi\, \exp\left( -S_{E,0}[\phi] + \int d^d x_E\, J_E(x_E)\phi(x_E) \right).
+\end{equation}
+在边界衰减条件下对 $(\partial_\mu\phi)^2$ 分部积分，$S_{E,0}[\phi] = \frac{1}{2}\int d^d x_E\,\phi(x_E)(-\nabla_E^2 + m^2)\phi(x_E)$，其中欧氏拉普拉斯算符 $\nabla_E^2 \equiv \partial_\tau^2 + \nabla^2$。关键的数学简化在此发生：在正定欧氏空间 $\mathbb{R}^d$ 上（要求无穷远处场衰减），算符
+\begin{equation}
+\mathcal{K}_E \equiv -\nabla_E^2 + m^2 \quad \xrightarrow{\text{欧氏傅里叶变换 } e^{ik_E\cdot x_E}} \quad k_E^2 + m^2 = (k_E^0)^2 + \mathbf{k}^2 + m^2
+\end{equation}
+对于 $m > 0$ 是**严格正定的椭圆算符**（即使 $m=0$，在 $d>2$ 时除零模外亦正定，积分在实 $k_E$ 空间可积），在实动量空间 $k_E \in \mathbb{R}^d$ 中根本不存在任何零点（$k_E^2 + m^2 \ge m^2 > 0$）！因此不需要任何 $i\epsilon$ 处方，算符 $\mathcal{K}_E$ 拥有**唯一的**有界逆算符，即**唯一的欧氏传播子**：
+\begin{equation}\label{eq:GE-def}
+(-\nabla_E^2 + m^2)G_E(x_E - y_E) = \delta^{(d)}(x_E - y_E), \qquad G_E(k_E) = \frac{1}{k_E^2 + m^2},
+\end{equation}
+其中欧氏内积 $k_E \cdot x_E = k_E^0 \tau + \mathbf{k}\cdot\mathbf{x}$，$G_E(x_E) = \int \frac{d^d k_E}{(2\pi)^d}\frac{e^{ik_E\cdot x_E}}{k_E^2 + m^2}$。对指数上的二次型做标准配方平移 $\phi(x_E) = \tilde{\phi}(x_E) + \int d^d y_E\, G_E(x_E - y_E)J_E(y_E)$（平移不改变测度 $\mathcal{D}\phi = \mathcal{D}\tilde{\phi}$）：
+\begin{align}
+&- \frac{1}{2}\int \phi \mathcal{K}_E \phi + \int J_E \phi \nonumber\\
+&\quad = -\frac{1}{2}\int \tilde{\phi} \mathcal{K}_E \tilde{\phi} + \frac{1}{2}\int d^d x_E \int d^d y_E\, J_E(x_E) G_E(x_E - y_E) J_E(y_E),
+\end{align}
+立得归一化的欧氏自由生成泛函与两点欧氏关联函数（Schwinger 函数）：
+\begin{equation}
+\frac{Z_E[J_E]}{Z_E[0]} = \exp\left( \frac{1}{2}\int d^d x_E\, d^d y_E\, J_E(x_E) G_E(x_E - y_E) J_E(y_E) \right),
+\end{equation}
+\begin{equation}
+\langle \phi(x_E)\phi(0) \rangle_E = \left.\frac{1}{Z_E[0]}\frac{\delta^2 Z_E[J_E]}{\delta J_E(x_E)\delta J_E(0)}\right|_{J_E=0} = G_E(x_E).
+\end{equation}
+
+\subsection{为什么一个 $G_E$ 能还原出整个洛伦兹传播子家族？}
+
+现在回答中心问题的最后一块拼图：欧氏空间明明只有一个 $G_E$，为什么回到实时洛伦兹时空却能分岔出 $G_>, G_<, G_F, G_R, G_A$ 整个家族？
+
+我们先在虚时 $\tau \neq 0$ 上直接计算 $G_E(\tau, \mathbf{x})$ 的 $k_E^0$ 积分：
+\begin{equation}
+G_E(\tau, \mathbf{x}) = \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\, e^{i\mathbf{k}\cdot\mathbf{x}} \int_{-\infty}^{+\infty}\frac{dk_E^0}{2\pi}\, \frac{e^{ik_E^0 \tau}}{(k_E^0)^2 + E_{\mathbf{k}}^2}.
+\end{equation}
+在复 $k_E^0$ 平面上，极点位于虚轴上的 $\pm iE_{\mathbf{k}}$。当 $\tau > 0$ 时，在上半平面逆时针闭合围道圈住 $+iE_{\mathbf{k}}$，留数定理给出 $(+2\pi i)\frac{1}{2\pi}\frac{e^{-E_{\mathbf{k}}\tau}}{2iE_{\mathbf{k}}} = \frac{e^{-E_{\mathbf{k}}\tau}}{2E_{\mathbf{k}}}$；当 $\tau < 0$ 时，在下半平面顺时针闭合圈住 $-iE_{\mathbf{k}}$，给出 $\frac{e^{+E_{\mathbf{k}}\tau}}{2E_{\mathbf{k}}}$。合并两者，得到美妙的紧凑公式：
+\begin{equation}\label{eq:GE-tau}
+G_E(\tau, \mathbf{x}) = \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\frac{1}{2E_{\mathbf{k}}}\, e^{-E_{\mathbf{k}}|\tau| + i\mathbf{k}\cdot\mathbf{x}}.
+\end{equation}
+秘密全藏在绝对值 $|\tau|$ 里！函数 $e^{-E_{\mathbf{k}}\tau}$ 在右半复 $\tau$ 平面（$\mathrm{Re}\,\tau > 0$）是全纯解析函数，而 $e^{+E_{\mathbf{k}}\tau}$ 在左半复 $\tau$ 平面（$\mathrm{Re}\,\tau < 0$）解析；在虚轴 $\mathrm{Re}\,\tau = 0$（恰恰就是实时洛伦兹轴 $\tau = it, t \in \mathbb{R}$！）上，两片解析区域交汇，存在割线或边界跳变。
+
+当我们把虚时间 $\tau$ 解析延拓回虚轴 $\tau = it$ 时，**从右半平面（$\mathrm{Re}\,\tau = +\epsilon > 0$）逼近虚轴，还是从左半平面（$\mathrm{Re}\,\tau = -\epsilon < 0$）逼近虚轴**，决定了取哪一个边界值：
+\begin{enumerate}
+\item \textbf{固定方向逼近 $\implies$ Wightman 函数}：令 $\tau = it + \epsilon$（始终保持 $\mathrm{Re}\,\tau = +\epsilon > 0$），代入 $\tau > 0$ 分支 $e^{-E_{\mathbf{k}}\tau} = e^{-iE_{\mathbf{k}}t - E_{\mathbf{k}}\epsilon} \xrightarrow{\epsilon\to 0^+} e^{-iE_{\mathbf{k}}t}$，对所有实时间 $t \in \mathbb{R}$ 都给出 $G_>(t, \mathbf{x})$！反之，令 $\tau = it - \epsilon$（始终保持 $\mathrm{Re}\,\tau = -\epsilon < 0$），代入 $\tau < 0$ 分支 $e^{+E_{\mathbf{k}}\tau} \xrightarrow{\epsilon\to 0^+} e^{+iE_{\mathbf{k}}t}$，给出 $G_<(t, \mathbf{x})$。即：
+\begin{equation}
+G_>(t, \mathbf{x}) = \lim_{\epsilon \to 0^+} G_E(\tau = it + \epsilon, \mathbf{x}), \qquad G_<(t, \mathbf{x}) = \lim_{\epsilon \to 0^+} G_E(\tau = it - \epsilon, \mathbf{x}).
+\end{equation}
+\item \textbf{随 $t$ 正负切换旋转逼近 $\implies$ Feynman 传播子}：令 $\tau = i(1 - i\epsilon)t = it + \epsilon t$。当 $t > 0$ 时 $\mathrm{Re}\,\tau = +\epsilon t > 0$，落入右半平面给出 $G_>(x)$；当 $t < 0$ 时 $\mathrm{Re}\,\tau = \epsilon t < 0$，落入左半平面给出 $G_<(x)$。这正是 $G_F(t,\mathbf{x}) = \lim_{\epsilon\to 0^+} G_E\big(i(1-i\epsilon)t, \mathbf{x}\big)$！
+\item \textbf{在动量空间从虚频轴逼近实频轴 $\implies$ 推迟与超前格林函数}：在欧氏动量空间 $G_E(k_E^0, \mathbf{k}) = \frac{1}{(k_E^0)^2 + E_{\mathbf{k}}^2}$ 中，若不做时间旋转，而是将欧氏频率延拓到上半复 $\omega$ 平面：$k_E^0 \to -i(\omega + i\epsilon)$（对应 $(k_E^0)^2 \to -(\omega + i\epsilon)^2$），则有
+\begin{equation}\label{eq:GR-from-GE}
+G_R(\omega, \mathbf{k}) = -G_E\big(k_E^0 = -i(\omega + i\epsilon), \mathbf{k}\big) = \frac{1}{(\omega + i\epsilon)^2 - E_{\mathbf{k}}^2};
+\end{equation}
+若延拓到下半平面 $k_E^0 \to -i(\omega - i\epsilon)$，则得到 $G_A(\omega, \mathbf{k}) = -G_E\big(k_E^0 = -i(\omega - i\epsilon), \mathbf{k}\big)$。这一关系在有限温场论（第 14--15 讲）中至关重要：虚时 Matsubara 频率 $k_E^0 = \omega_n = \frac{2\pi n}{\beta}$ 正是离散采样在实 $k_E^0$ 轴（即虚 $\omega$ 轴）上的点，把欧氏热关联函数按 $i\omega_n \to \omega + i\epsilon$ 解析延拓到实轴上方，直接得到的不是时间序传播子，而是实时**推迟格林函数 $G_R$**！
+\end{enumerate}
+
+---
+
+\section{反射正性（Reflection Positivity）：欧氏场论的幺正性灵魂}
+
+既然许多非微扰计算（如格点场论、瞬子、二维共形场论）都是直接在欧氏路径积分中定义的，我们自然要问：随便写下一个正定的欧氏作用量 $S_E[\phi]$（例如加进高阶导数项 $\phi \nabla_E^4 \phi$），算出的欧氏关联函数一定能解析延拓回一个合法的、具有正定希尔伯特空间内积和幺正时间演化的洛伦兹量子场论吗？
+
+答案是否定的。Osterwalder--Schrader 重构定理指出，欧氏关联函数能够重构出正定希尔伯特空间与厄米正半定哈密顿量的充要核心条件，不是欧氏作用量本身正定，而是**反射正性（reflection positivity）**。
+
+它的物理图像非常直观，只需三步就能看透：
+\begin{enumerate}
+\item \textbf{为什么普通厄米共轭在虚时下要带时间反射？} 在洛伦兹理论中，实标量海森堡算符 $\phi(t,\mathbf{x}) = e^{iHt}\phi(0,\mathbf{x})e^{-iHt}$ 是厄米的。但代入虚时间 $\tau = it$ 后，欧氏海森堡算符定义为
+\begin{equation}
+\phi_E(\tau, \mathbf{x}) \equiv e^{\tau H}\phi(0,\mathbf{x})e^{-\tau H} \qquad (H^\dagger = H).
+\end{equation}
+现在对 $\phi_E(\tau, \mathbf{x})$ 取希尔伯特空间上的厄米共轭（注意算符乘积取伴随要颠倒顺序，而 $\tau \in \mathbb{R}$ 不变号）：
+\begin{equation}\label{eq:OS-conjugation}
+\big[\phi_E(\tau, \mathbf{x})\big]^\dagger = \big(e^{\tau H}\phi(0,\mathbf{x})e^{-\tau H}\big)^\dagger = e^{-\tau H}\phi(0,\mathbf{x})e^{\tau H} = \phi_E(-\tau, \mathbf{x}) \equiv (\Theta \phi_E)(\tau, \mathbf{x}),
+\end{equation}
+其中 $\Theta: (\tau, \mathbf{x}) \mapsto (-\tau, \mathbf{x})$ 是关于 $\tau = 0$ 超平面的**欧氏时间反射**！也就是说，洛伦兹理论中的厄米共轭 $\dagger$，翻译到欧氏空间里必然包含一次欧氏时间反射 $\tau \to -\tau$。
+\item \textbf{制备半空间态与范数非负}：考虑任意一个支集严格限制在正欧氏半空间 $\tau > 0$ 内的泛函 $F[\phi]$（例如 $F[\phi] = \sum_a c_a \phi(\tau_a, \mathbf{x}_a)$，其中 $\tau_a > 0, c_a \in \mathbb{C}$）。在算符语言中，在 $\tau > 0$ 插入算符并从 $\tau = +\infty$ 演化到 $\tau = 0$，相当于在 $\tau = 0$ 超平面上制备了一个量子态 $|\Psi_F\rangle$；而将 $F$ 作时间反射并取复共轭得到的 $(\Theta F)^*[\phi] = \sum_a c_a^* \phi(-\tau_a, \mathbf{x}_a)$（支集全在负半空间 $\tau < 0$），在路径积分中恰好对应左矢 $\langle \Psi_F|$！因此，希尔伯特空间内积的正定性 $\langle \Psi_F | \Psi_F \rangle \ge 0$ 直接等价于欧氏路径积分不等式：
+\begin{equation}\label{eq:RP-ineq}
+\big\langle (\Theta F)^*[\phi]\, F[\phi] \big\rangle_E \ge 0 \qquad (\forall\, \mathrm{supp}\,F \subset \{\tau > 0\}).
+\end{equation}
+这就是**反射正性**。
+\item \textbf{在自由传播子 $G_E$ 上直接验证}：取最简单的单点测试泛函 $F[\phi] = \int_{\tau > 0} d^d x_E\, f(\tau, \mathbf{x})\phi(\tau, \mathbf{x})$，则 $(\Theta F)^*[\phi] = \int_{\tau' > 0} d^d x'_E\, f^*(\tau', \mathbf{x}')\phi(-\tau', \mathbf{x}')$。计算欧氏期望值并代入式 \eqref{eq:GE-tau}（注意当 $\tau > 0, \tau' > 0$ 时，两点虚时间之差为 $(-\tau') - \tau = -(\tau + \tau') < 0$，故 $|-\tau' - \tau| = \tau + \tau'$）：
+\begin{align}
+\big\langle (\Theta F)^* F \big\rangle_E &= \int_{\tau'>0} d^d x'_E \int_{\tau>0} d^d x_E\, f^*(\tau',\mathbf{x}') f(\tau,\mathbf{x})\, G_E(-\tau'-\tau, \mathbf{x}'-\mathbf{x}) \nonumber\\
+&= \int \frac{d^{d-1}k}{(2\pi)^{d-1}}\frac{1}{2E_{\mathbf{k}}} \left| \int_0^\infty d\tau \int d^{d-1}x\, f(\tau,\mathbf{x}) e^{-E_{\mathbf{k}}\tau - i\mathbf{k}\cdot\mathbf{x}} \right|^2 \ge 0!
+\end{align}
+被积函数完美地分解成了模平方乘正权重 $\frac{1}{2E_{\mathbf{k}}} > 0$！反过来，如果我们在欧氏作用量里强行加入破坏幺正性的四阶导数项，使欧氏传播子变成 Pais--Uhlenbeck 型 $\frac{1}{k_E^2+m_1^2} - \frac{1}{k_E^2+m_2^2}$（$m_2 > m_1$），虽然欧氏作用量在动量空间 $\frac{1}{2}(m_2^2-m_1^2)^{-1}(k_E^2+m_1^2)(k_E^2+m_2^2)\phi^2$ 依然正定、欧氏路径积分完全收敛，但展开后第二项前面会出现负权重 $-\frac{1}{2E_{2,\mathbf{k}}} |\cdots|^2$，立刻破坏反射正性式 \eqref{eq:RP-ineq}——对应洛伦兹理论中出现负范数鬼态（ghost）。
+\end{enumerate}
+
+\begin{remark}[跨轨预告]
+在本系列后续课程中，本讲建立的这套“洛伦兹实时围道 $\leftrightarrow$ 欧氏虚时几何”字典将反复发挥威力：在第 3 讲 Källén--Lehmann 谱表示中，相互作用传播子将写成自由传播子对正谱密度 $\rho(\mu^2) \ge 0$ 的积分（正谱密度正是希尔伯特空间正定性/反射正性的直接推论）；在第 14--17 讲有限温场论与黑洞热力学接口（KMS 条件、热场双态 TFD 与 Rindler 楔）中，欧氏时间从无限直线 $\tau \in \mathbb{R}$ 紧化为周长 $\beta = 1/T$ 的圆周 $S^1_\beta$，虚时周期性与实时推迟响应之间的桥梁依然完全建立在式 \eqref{eq:GR-from-GE} 的解析结构之上。
+\end{remark}
+
+---
+
+\section{轻量检验与演算题}
+
+\subsection*{练习 1.1：零空间动量下的受迫谐振子极限（传播子系数独立核验）}
+考虑 $d=1$ 维自由实标量场（即频率为 $m > 0$ 的量子谐振子 $q(t) \equiv \phi(t)$），拉格朗日量为 $L = \frac{1}{2}\dot{q}^2 - \frac{1}{2}m^2 q^2 + J(t)q(t)$，其中外力脉冲在 $t=0$ 时刻瞬时敲击原静止于基态的振子：$J(t) = J_0 \delta(t)$（$J_0 \in \mathbb{R}$）。
+\begin{enumerate}
+\item 直接求解经典受迫运动方程 $(\partial_t^2 + m^2)q_{\mathrm{cl}}(t) = J(t)$ 在因果初值条件 $q_{\mathrm{cl}}(t<0) = 0$ 下的解，并与公式 $q_{\mathrm{cl}}(t) = -\int dt'\, G_R(t-t')J(t')$（注意作用量中 $+\int dt\,J q$ 给出的经典方程符号）对照，独立核验 $G_R(t)$ 的整体符号与幅值。
+\item 计算 $d=1$ 维 Feynman 传播子 $G_F(t)$ 的显式函数形式，验证 $(-\partial_t^2 - m^2)G_F(t) = i\delta(t)$，并检查 $\mathrm{Re}\,G_F(t)$、$\mathrm{Im}\,G_F(t)$ 与对易子、反对易子的关系。
+\end{enumerate}
+
+\noindent\textbf{解答}：
+\begin{enumerate}
+\item 变分 $S = \int dt\,(\frac{1}{2}\dot{q}^2 - \frac{1}{2}m^2 q^2 + J q)$ 得 $(-\partial_t^2 - m^2)q_{\mathrm{cl}}(t) = -J(t)$，即 $(\partial_t^2 + m^2)q_{\mathrm{cl}}(t) = J_0\delta(t)$。在 $t < 0$ 时 $q_{\mathrm{cl}}(t) = 0$；对 $t \in (-\epsilon, +\epsilon)$ 积分得速度跳变 $\dot{q}_{\mathrm{cl}}(0^+) - \dot{q}_{\mathrm{cl}}(0^-) = J_0$，且 $q_{\mathrm{cl}}(0^+) = 0$。故 $t > 0$ 时解为 $q_{\mathrm{cl}}(t) = \frac{J_0}{m}\sin(mt)$，合并写为 $q_{\mathrm{cl}}(t) = J_0 \theta(t)\frac{\sin(mt)}{m}$。
+
+另一方面，在 $d=1$ 时无空间积分，$E_{\mathbf{k}} \to m$，$\Box - m^2 = -\partial_t^2 - m^2$。由 $(-\partial_t^2 - m^2)G_R(t) = \delta(t)$，方程 $(-\partial_t^2 - m^2)q_{\mathrm{cl}}(t) = -J(t)$ 的因果解为 $q_{\mathrm{cl}}(t) = -\int dt'\, G_R(t-t') J(t') = -J_0 G_R(t)$。代入正文结果 $G_R(t) = -\theta(t)\frac{\sin(mt)}{m}$，立得 $-J_0 G_R(t) = +J_0\theta(t)\frac{\sin(mt)}{m}$，整体符号（尤其是 $G_R$ 前面的负号）与经典力学脉冲响应完全一致！
+\item 在 $d=1$ 时，$G_>(t) = \frac{1}{2m}e^{-imt}$，$G_<(t) = \frac{1}{2m}e^{+imt}$，故
+\[
+G_F(t) = \theta(t)\frac{e^{-imt}}{2m} + \theta(-t)\frac{e^{+imt}}{2m} = \frac{e^{-im|t|}}{2m}.
+\]
+求导核验：$\frac{d}{dt}|t| = \mathrm{sgn}(t)$，$\frac{d^2}{dt^2}|t| = 2\delta(t)$，且 $[\mathrm{sgn}(t)]^2 = 1$（殆处处），$\delta(t)\mathrm{sgn}(t)$ 在偶函数意义下为零（或分段按阶跃函数求导：$\partial_t G_F(t) = \frac{-im}{2m}[\theta(t)e^{-imt} - \theta(-t)e^{+imt}]$，在 $t=0$ 连续无 $\delta(t)$ 项；再求导得 $\partial_t^2 G_F(t) = \frac{-i}{2}[\delta(t) - (-\delta(t))] - m^2 G_F(t) = -i\delta(t) - m^2 G_F(t)$）。因此 $(-\partial_t^2 - m^2)G_F(t) = +i\delta(t)$，准确无误。
+
+拆开实部与虚部：$G_F(t) = \frac{\cos(mt)}{2m} - i\frac{\sin(m|t|)}{2m}$。对比 $\langle\{q(t),q(0)\}\rangle = \frac{\cos(mt)}{m}$ 与 $G_R(t)+G_A(t) = -\frac{\sin(m|t|)}{m}$，可见普遍恒等式（任意维均成立）：
+\[
+G_F(x) = \frac{1}{2}\langle 0|\{\phi(x),\phi(0)\}|0\rangle + \frac{i}{2}\big(G_R(x) + G_A(x)\big) = \frac{i}{2}\big(G_K(x) + G_R(x) + G_A(x)\big).
+\]
+\end{enumerate}
+
+\subsection*{练习 1.2：推迟格林函数的复平面平移与欧氏反射正性破坏检验}
+\begin{enumerate}
+\item 利用动量空间表达式 \eqref{eq:GF-mom}--\eqref{eq:GA-mom} 以及分布恒等式 $\frac{1}{X \mp i\epsilon} = \mathcal{P}\frac{1}{X} \pm i\pi\delta(X)$，证明在动量空间严格成立恒等式：
+\[
+G_R(k) - G_A(k) = -i\big(G_>(k) - G_<(k)\big) = -i\Delta(k).
+\]
+\item 设某欧氏标量理论的二点函数在动量空间具有双极点差形式 $G_E^{\text{bad}}(k_E) = \frac{1}{k_E^2 + m_1^2} - \frac{1}{k_E^2 + m_2^2}$，其中 $0 < m_1 < m_2$。显式构造一个支集在 $\tau > 0$ 的单点线性泛函组合 $F[\phi] = c_1 \phi(\tau_1, \mathbf{0}) + c_2 \phi(\tau_2, \mathbf{0})$（或空间动量模式测试函数），证明存在参数使得 $\langle (\Theta F)^* F\rangle_E < 0$，从而直接看到高阶导数理论如何违背反射正性。
+\end{enumerate}
+
+\noindent\textbf{解答}：
+\begin{enumerate}
+\item 由式 \eqref{eq:GR-mom} 与 \eqref{eq:GA-mom}，记 $X \equiv \omega^2 - E_{\mathbf{k}}^2 = -(k^2+m^2)$。当 $\omega > 0$ 时 $\mathrm{sgn}(\omega) = +1$，
+\[
+G_R(k) - G_A(k) = \frac{1}{X + i\epsilon} - \frac{1}{X - i\epsilon} = -2\pi i\,\delta(X) = -2\pi i\,\delta(k^2+m^2);
+\]
+当 $\omega < 0$ 时 $\mathrm{sgn}(\omega) = -1$，极点偏置互换，$G_R(k) - G_A(k) = \frac{1}{X - i\epsilon} - \frac{1}{X + i\epsilon} = +2\pi i\,\delta(k^2+m^2)$（在 $\omega=0$ 处因 $E_{\mathbf{k}} \ge m > 0$ 故 $X \neq 0$，差值为零）。合并正负频即得
+\[
+G_R(k) - G_A(k) = -2\pi i\,\mathrm{sgn}(\omega)\delta(k^2+m^2) = -i\Delta(k),
+\]
+这正是坐标空间恒等式 $G_R(x) - G_A(x) = -i[\theta(t) + \theta(-t)]\Delta(x) = -i\Delta(x)$ 的傅里叶变换。
+\item 取空间均匀（挑出 $\mathbf{k}=\mathbf{0}$ 模）的两时刻测试泛函：令 $F[\phi] = \frac{1}{\sqrt{V}}\int d^{d-1}x\,\big[c_1 \phi(\tau_1, \mathbf{x}) + c_2 \phi(\tau_2, \mathbf{x})\big]$，其中 $0 < \tau_1 < \tau_2$，$V$ 为大空间体积正则化因子。空间积分投影到 $\mathbf{k}=\mathbf{0}$，此时 $E_{1,\mathbf{0}} = m_1, E_{2,\mathbf{0}} = m_2$。利用式 \eqref{eq:GE-tau} 对两个质量项求差，立得
+\[
+\big\langle (\Theta F)^* F\big\rangle_E = \frac{1}{2m_1}\left|c_1 e^{-m_1\tau_1} + c_2 e^{-m_1\tau_2}\right|^2 - \frac{1}{2m_2}\left|c_1 e^{-m_2\tau_1} + c_2 e^{-m_2\tau_2}\right|^2.
+\]
+只需令第一项严格为零：取 $c_1 = e^{+m_1\tau_1}$，$c_2 = -e^{+m_1\tau_2}$！此时第一项模平方为 $|1 - 1|^2 = 0$，而第二项中因 $m_2 > m_1$ 且 $\tau_2 > \tau_1 > 0$，有 $e^{(m_1 - m_2)\tau_1} \neq e^{(m_1 - m_2)\tau_2}$，故第二项非零，整体期望值为
+\[
+\big\langle (\Theta F)^* F\big\rangle_E = -\frac{1}{2m_2}\left( e^{-(m_2-m_1)\tau_1} - e^{-(m_2-m_1)\tau_2} \right)^2 < 0,
+\]
+严格违背反射正性不等式 \eqref{eq:RP-ineq}。
+\end{enumerate}
+
+\end{document}
